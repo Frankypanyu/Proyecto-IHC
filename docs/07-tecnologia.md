@@ -34,7 +34,7 @@ Para publicar un cambio: hacer commit y push a `main`. En 1 o 2 minutos se actua
 
 **Cómo se guardan los datos** (`localStorage`, solo en ese navegador):
 
-- `recordatorios`: lista de `{ id, para, nombre, dosis, hora }`. Cada recordatorio se repite todos los días.
+- `recordatorios`: lista de `{ id, para, nombre, dosis, hora, dias }`. `dias` son los días de la semana en que toca (0 = domingo, 1 = lunes ... 6 = sábado); `tocaHoy()` decide si sale hoy en Inicio y en la alerta.
 - `tomas`: por fecha (`"2026-12-20"`), qué recordatorio se tomó y a qué hora. Al cambiar el día, la lista vuelve a quedar pendiente sola.
 - `avisados` y `pospuestos`: para no repetir la alerta y para "Recordarme en 10 minutos".
 

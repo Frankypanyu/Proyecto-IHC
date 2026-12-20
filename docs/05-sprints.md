@@ -44,7 +44,7 @@ Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno
 ## Sprint 2 (semana 13)
 
 - **Objetivo:** que la app avise a la hora y se adapte a quien lee con dificultad.
-- **Historias:** H5, H6, H7, H8.
+- **Historias:** H5, H6, H7, H8, H9.
 
 ### Qué se hizo
 
@@ -54,6 +54,7 @@ Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno
 | H6 | Letra grande y lectura fácil siempre activas (texto de 22 px, botones de 60 px, ayudas en cada pantalla y la palabra "Tomada" en la flecha). Primero fueron interruptores en el Menú; el equipo decidió dejarlas fijas y sin botón. | TODO: nombre | Ídem |
 | H7 | Menú → "Mis recordatorios" con "Borrar" y confirmación. | TODO: nombre | Ídem |
 | H8 | "Alerta Crítica" dentro de la app cada vez que llega la hora, con pitido, vibración, "Ya me la tomé" y "Recordarme en 10 minutos". Notificación del navegador si se activan los avisos. Botón "Probar la alerta" en el Menú. | TODO: nombre | Ídem |
+| H9 | En "Agregar Recordatorio": "¿Qué días?" con "Todos los días" o "Solo algunos días" (Lunes a Domingo). Inicio y la alerta solo muestran las pastillas que tocan hoy; Menú y Buscar dicen qué días toca. Antes todos los recordatorios eran diarios; el equipo lo pidió porque hay pastillas de lunes, miércoles y viernes. | TODO: nombre | Ídem |
 
 ### Prueba con el equipo vecino (ficha de la clase)
 

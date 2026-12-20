@@ -1,6 +1,7 @@
 /* Lógica de MediFácil.
    Datos que se guardan en el navegador (con js/datos.js):
-     recordatorios: [{ id, para, nombre, dosis, hora: "16:00" }]   (se repiten todos los días)
+     recordatorios: [{ id, para, nombre, dosis, hora: "16:00", dias: [1, 3, 5] }]
+                    (dias: 0 = domingo ... 6 = sábado; si no tiene "dias", toca todos los días)
      tomas:         { "2026-12-20": { idRecordatorio: "09:05" } }   (qué se tomó cada día y a qué hora)
      avisados:      { "2026-12-20": { idRecordatorio: true } }      (para no repetir la alerta)
      pospuestos:    { idRecordatorio: milisegundos }                (botón "Recordarme en 10 minutos") */
@@ -28,6 +29,19 @@
     const hora12 = partes[0] % 12 === 0 ? 12 : partes[0] % 12;
     return hora12 + ':' + dosDigitos(partes[1]) + ' ' + sufijo;
   }
+  // ¿Le toca esta pastilla hoy? Los recordatorios viejos sin "dias" tocan todos los días.
+  function tocaHoy(r) {
+    return !r.dias || r.dias.indexOf(new Date().getDay()) !== -1;
+  }
+  // [1, 3, 5] -> "lunes, miércoles y viernes"; los 7 días -> "todos los días". Empieza en lunes.
+  function textoDias(r) {
+    if (!r.dias || r.dias.length === 7) return 'todos los días';
+    const orden = [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return r.dias.indexOf(d) !== -1; });
+    const nombres = orden.map(function (d) { return DIAS[d]; });
+    if (nombres.length === 1) return 'solo los ' + nombres[0] + (nombres[0].endsWith('s') ? '' : 's');
+    return nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+  }
+  function conMayuscula(texto) { return texto.charAt(0).toUpperCase() + texto.slice(1); }
   function textoFechaHoy() {
     const d = new Date();
     return 'Hoy, ' + DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
@@ -152,7 +166,8 @@
   function pintarInicio() {
     document.getElementById('fecha-hoy').textContent = textoFechaHoy();
     const tomas = tomasDeHoy();
-    const todos = recordatorios().slice().sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    // En Inicio solo salen las pastillas que tocan hoy.
+    const todos = recordatorios().filter(tocaHoy).sort(function (a, b) { return a.hora.localeCompare(b.hora); });
     const activos = todos.filter(function (r) { return !tomas[r.id]; });
     const tomados = todos.filter(function (r) { return tomas[r.id]; });
 
@@ -205,22 +220,32 @@
       e.preventDefault();
       const nombre = form.nombre.value.trim();
       const hora = form.hora.value;
+      const dias = diasElegidos(form);
       marcarError('campo-nombre', 'error-nombre', !nombre);
       marcarError('campo-hora', 'error-hora', !hora);
+      document.getElementById('error-dias').classList.toggle('visible', dias.length === 0);
       if (!nombre) { form.nombre.focus(); return; }
       if (!hora) { form.hora.focus(); return; }
+      if (dias.length === 0) { form.querySelector('input[name="dia"]').focus(); return; }
 
       const lista = recordatorios();
-      const nuevo = { id: 'r' + Date.now(), para: form.para.value.trim(), nombre: nombre, dosis: form.dosis.value.trim(), hora: hora };
+      const nuevo = { id: 'r' + Date.now(), para: form.para.value.trim(), nombre: nombre, dosis: form.dosis.value.trim(), hora: hora, dias: dias };
       lista.push(nuevo);
       Datos.guardar('recordatorios', lista);
-      // Si la hora ya pasó hoy, no lanzamos la alerta de golpe: se avisa desde mañana.
+      // Si la hora ya pasó hoy, no lanzamos la alerta de golpe: se avisa desde el próximo día que toque.
       if (hora <= horaActual()) marcarAvisado(nuevo.id);
       form.reset();
+      document.getElementById('dias-semana').hidden = true;
       pintarInicio();
       irA('inicio');
-      mostrarAviso('Listo. Te avisaremos todos los días a las ' + horaBonita(hora) + '.');
+      mostrarAviso('Listo. Te avisaremos ' + textoDias(nuevo) + ' a las ' + horaBonita(hora) + '.');
     });
+  }
+
+  // Devuelve los días elegidos: los 7 si es "Todos los días", o los que estén marcados.
+  function diasElegidos(form) {
+    if (form.frecuencia.value === 'todos') return [0, 1, 2, 3, 4, 5, 6];
+    return Array.from(form.querySelectorAll('input[name="dia"]:checked')).map(function (c) { return Number(c.value); });
   }
 
   // ---------- Buscar ----------
@@ -235,7 +260,8 @@
       const li = crear('li', 'fila-lista');
       const dato = crear('div', 'dato');
       dato.appendChild(crear('strong', '', nombreCompleto(r)));
-      dato.appendChild(crear('span', '', horaBonita(r.hora) + ' · ' + (tomas[r.id] ? 'Ya la tomaste hoy' : 'Todavía no la tomas hoy')));
+      const estadoHoy = !tocaHoy(r) ? 'Hoy no te toca' : (tomas[r.id] ? 'Ya la tomaste hoy' : 'Todavía no la tomas hoy');
+      dato.appendChild(crear('span', '', conMayuscula(textoDias(r)) + ', ' + horaBonita(r.hora) + ' · ' + estadoHoy));
       li.appendChild(dato);
       return li;
     }));
@@ -250,7 +276,7 @@
       const li = crear('li', 'fila-lista');
       const dato = crear('div', 'dato');
       dato.appendChild(crear('strong', '', nombreCompleto(r)));
-      dato.appendChild(crear('span', '', 'Todos los días, ' + horaBonita(r.hora)));
+      dato.appendChild(crear('span', '', conMayuscula(textoDias(r)) + ', ' + horaBonita(r.hora)));
       const borrar = crear('button', 'boton peligro', 'Borrar');
       borrar.type = 'button';
       borrar.setAttribute('aria-label', 'Borrar ' + nombreCompleto(r));
@@ -341,7 +367,7 @@
     const tomas = tomasDeHoy();
     const pospuestos = Datos.leer('pospuestos', {});
     const pendiente = recordatorios().find(function (r) {
-      if (tomas[r.id] || r.hora > ahora) return false;
+      if (!tocaHoy(r) || tomas[r.id] || r.hora > ahora) return false;
       if (pospuestos[r.id]) return Date.now() >= pospuestos[r.id];
       return !yaAvisado(r.id);
     });
@@ -377,11 +403,18 @@
     pintarMenu();
 
     document.getElementById('campo-buscar').addEventListener('input', pintarBusqueda);
+    // "Solo algunos días" muestra los 7 días para marcar; "Todos los días" los esconde.
+    document.getElementById('form-agregar').addEventListener('change', function (e) {
+      if (e.target.name === 'frecuencia') {
+        document.getElementById('dias-semana').hidden = e.target.value !== 'algunos';
+        document.getElementById('error-dias').classList.remove('visible');
+      }
+    });
     document.getElementById('boton-avisos').addEventListener('click', function () {
       Notification.requestPermission().then(pintarEstadoAvisos);
     });
     document.getElementById('boton-probar-alerta').addEventListener('click', function () {
-      const primero = recordatorios().find(function (r) { return !tomasDeHoy()[r.id]; }) || recordatorios()[0];
+      const primero = recordatorios().find(function (r) { return tocaHoy(r) && !tomasDeHoy()[r.id]; }) || recordatorios()[0];
       if (primero) abrirAlerta(primero);
       else mostrarAviso('Primero agrega un recordatorio.');
     });
@@ -394,6 +427,7 @@
       if (location.hash === '#/agregar') {
         marcarError('campo-nombre', 'error-nombre', false);
         marcarError('campo-hora', 'error-hora', false);
+        document.getElementById('error-dias').classList.remove('visible');
       }
     });
 

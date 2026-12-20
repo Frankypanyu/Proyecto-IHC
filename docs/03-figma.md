@@ -27,7 +27,7 @@
 
 El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no sus pantallas. Las construimos con lo mínimo y los textos más cortos posibles:
 
-- **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora"; botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla." y "Elige la hora. Toca el campo y escoge horas y minutos." Confirmación: "Listo. Te avisaremos todos los días a las 4:00 PM."
+- **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora", "¿Qué días?" ("Todos los días" o "Solo algunos días", con Lunes a Domingo); botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla.", "Elige la hora. Toca el campo y escoge horas y minutos." y "Elige al menos un día. Toca el nombre del día." Confirmación: "Listo. Te avisaremos lunes, miércoles y viernes a las 8:00 PM." (o "todos los días").
 - **Buscar una pastilla:** campo "Escribe el nombre"; sin resultados: "No encontramos esa pastilla. Revisa cómo está escrita."
 - **Menú:** "Avisos" (Activar, Probar la alerta), "Mis recordatorios" (Borrar), botón "Listo".
 - **En la alerta:** botones "Ya me la tomé" y "Recordarme en 10 minutos".

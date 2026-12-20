@@ -66,7 +66,7 @@
     <!-- Pantalla 2: Agregar Recordatorio (H4). Pocos campos, uno por bloque, con ejemplo en cada uno. -->
     <section data-pantalla="agregar">
       <h2>Agregar Recordatorio</h2>
-      <p class="ayuda">Escribe el nombre de la pastilla y la hora. Luego toca "Guardar recordatorio".</p>
+      <p class="ayuda">Escribe el nombre de la pastilla, la hora y los días. Luego toca "Guardar recordatorio".</p>
       <form id="form-agregar" novalidate>
         <div class="campo">
           <label for="campo-para">¿Para qué es? <span class="pista">Opcional. Ejemplo: Presión Arterial</span></label>
@@ -82,10 +82,29 @@
           <input id="campo-dosis" name="dosis" type="text" autocomplete="off" maxlength="20">
         </div>
         <div class="campo">
-          <label for="campo-hora">Hora <span class="pista">Te avisamos todos los días a esta hora.</span></label>
+          <label for="campo-hora">Hora <span class="pista">Ejemplo: 9:00 AM</span></label>
           <input id="campo-hora" name="hora" type="time" aria-describedby="error-hora">
           <p class="error" id="error-hora" role="alert">Elige la hora. Toca el campo y escoge horas y minutos.</p>
         </div>
+        <!-- Qué días toca la pastilla: todos los días o solo algunos (por ejemplo, lunes, miércoles y viernes). -->
+        <fieldset class="campo" aria-describedby="error-dias">
+          <legend>¿Qué días?</legend>
+          <div class="opciones-dias">
+            <label class="eleccion"><input type="radio" name="frecuencia" value="todos" checked> Todos los días</label>
+            <label class="eleccion"><input type="radio" name="frecuencia" value="algunos"> Solo algunos días</label>
+          </div>
+          <div class="dias" id="dias-semana" hidden>
+            <span class="pista">Toca los días que te toca la pastilla.</span>
+            <label class="eleccion"><input type="checkbox" name="dia" value="1"> Lunes</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="2"> Martes</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="3"> Miércoles</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="4"> Jueves</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="5"> Viernes</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="6"> Sábado</label>
+            <label class="eleccion"><input type="checkbox" name="dia" value="0"> Domingo</label>
+          </div>
+          <p class="error" id="error-dias" role="alert">Elige al menos un día. Toca el nombre del día.</p>
+        </fieldset>
         <div class="acciones">
           <a class="boton" href="#/inicio">Cancelar</a>
           <button class="boton principal" type="submit">Guardar recordatorio</button>

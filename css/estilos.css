@@ -219,6 +219,26 @@ h3 { font-size: var(--font-size-body); font-weight: 500; margin: var(--space-lg)
 .campo .error.visible { display: block; }
 fieldset.campo { border: none; padding: 0; margin-left: 0; margin-right: 0; }
 
+/* Opciones grandes para elegir los días: toda la caja se puede tocar, no solo el circulito. */
+.opciones-dias, .dias { display: grid; gap: var(--space-sm); }
+.dias { grid-template-columns: 1fr 1fr; margin-top: var(--space-md); }
+.dias .pista { grid-column: 1 / -1; margin: 0; }
+.campo .eleccion {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-line);
+  border-radius: var(--rounded-md);
+  background: var(--color-surface);
+  font-weight: 400;
+  cursor: pointer;
+}
+.campo .eleccion input { flex: none; width: 24px; height: 24px; min-height: 0; padding: 0; margin: 0; accent-color: var(--color-primary); }
+.campo .eleccion:has(input:checked) { border-color: var(--color-primary); background: var(--color-surface-alt); font-weight: var(--font-weight-bold); }
+
 /* ---------- Alerta crítica (cuando llega la hora de una pastilla) ---------- */
 .alerta-fondo {
   position: fixed;

@@ -12,7 +12,7 @@ Aplicación web que ayuda a las personas mayores a recordar a qué hora tomar ca
 
 - **Inicio (Hoy):** la fecha, las pastillas que faltan ("Recordatorios Activos") y las que ya se tomaron, con su hora.
 - **Marcar como tomada:** tocar (o deslizar) la flecha verde. Se puede deshacer.
-- **Agregar Recordatorio:** nombre, dosis y hora; se repite todos los días.
+- **Agregar Recordatorio:** nombre, dosis, hora y qué días (todos los días o, por ejemplo, lunes, miércoles y viernes).
 - **Alerta Crítica:** a la hora de la pastilla, con "Ya me la tomé" y "Recordarme en 10 minutos".
 - **Buscar** (lupa) y **Menú** (tres rayas): avisos y borrar recordatorios.
 - **Letra grande y lectura fácil** siempre activas, sin configurar nada.

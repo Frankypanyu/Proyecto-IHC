@@ -29,5 +29,5 @@ Los cinco puntos del Progreso 3 (no se cambian):
 - Inicio de sesión y cuentas: los datos quedan solo en el celular de la persona.
 - Avisos con la app cerrada (push desde un servidor): necesitaría servidor o app nativa.
 - Base de datos de medicamentos, interacciones o recetas médicas.
-- Horarios distintos por día de la semana: cada recordatorio es diario.
+- Pastillas cada cierto número de horas (por ejemplo, cada 8 horas) o por un número de días: se crea un recordatorio por cada hora.
 - Cuenta de familiar o cuidador que vea las tomas.
