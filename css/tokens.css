@@ -17,12 +17,12 @@
   --color-focus: #1565c0;
   --color-overlay: rgba(0, 0, 0, 0.45);
 
-  /* Tipografía (el Figma usa una sans-serif tipo Inter; usamos la del sistema para no depender de internet) */
+  /* Tipografía: letra grande siempre (accesibilidad cognitiva, W3C COGA). (el Figma usa una sans-serif tipo Inter; usamos la del sistema para no depender de internet) */
   --font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
-  --font-size-big: 28px;
-  --font-size-title: 24px;
-  --font-size-body: 18px;
-  --font-size-label: 16px;
+  --font-size-big: 34px;
+  --font-size-title: 30px;
+  --font-size-body: 22px;
+  --font-size-label: 20px;
   --font-weight-bold: 700;
   --line-height-title: 1.2;
   --line-height-body: 1.5;
@@ -38,8 +38,8 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --touch-target: 48px;
-  --flecha-ancho: 64px;
+  --touch-target: 60px;
+  --flecha-ancho: 76px;
   --logo-size: 44px;
   --content-width: 640px;
 
@@ -50,14 +50,4 @@
   --frame-height: 844px;
   --frame-border: 12px;
   --rounded-frame: 44px;
-}
-
-/* Modo "Letra grande" (ajuste de accesibilidad cognitiva, W3C COGA): todo crece un 25 %. */
-html[data-letra="grande"] {
-  --font-size-big: 34px;
-  --font-size-title: 30px;
-  --font-size-body: 22px;
-  --font-size-label: 20px;
-  --touch-target: 60px;
-  --flecha-ancho: 76px;
 }

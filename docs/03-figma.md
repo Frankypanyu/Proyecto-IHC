@@ -15,7 +15,7 @@
 - **Qué pasa al tocar cada botón:**
   - Flecha verde de la tarjeta: la pastilla pasa a "Pastillas ya tomadas" con la hora en que se tomó.
   - "Agregar Recordatorio": abre la pantalla para crear un recordatorio.
-  - Lupa: buscar una pastilla. Menú: ajustes.
+  - Lupa: buscar una pastilla. Menú: avisos y mis recordatorios.
 
 ### Pantalla 2: Alerta Crítica (pantalla de bloqueo del celular)
 
@@ -29,7 +29,7 @@ El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no s
 
 - **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora"; botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla." y "Elige la hora. Toca el campo y escoge horas y minutos." Confirmación: "Listo. Te avisaremos todos los días a las 4:00 PM."
 - **Buscar una pastilla:** campo "Escribe el nombre"; sin resultados: "No encontramos esa pastilla. Revisa cómo está escrita."
-- **Menú:** "Ajustes para leer mejor" (Letra grande, Lectura fácil), "Avisos" (Activar, Probar la alerta), "Mis recordatorios" (Borrar), botón "Listo".
+- **Menú:** "Avisos" (Activar, Probar la alerta), "Mis recordatorios" (Borrar), botón "Listo".
 - **En la alerta:** botones "Ya me la tomé" y "Recordarme en 10 minutos".
 - **Al marcar una pastilla:** "¡Muy bien! Tomaste Carvedilol 25 mg." con "Deshacer".
 
@@ -42,4 +42,5 @@ El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no s
 | La tarjeta dice "Pendiente" o "Ya es hora de tomarla" y se pone rosada cuando ya pasó la hora | No comunicar el estado solo con color (DESIGN.md) | Inicio |
 | La flecha verde se puede tocar además de deslizar | Deslizar es difícil para manos con temblor; tocar es más fácil | Inicio |
 | La alerta sale dentro de la app y, si se activan los avisos, como notificación del navegador | Una web no puede escribir en la pantalla de bloqueo como una app nativa (`docs/07-tecnologia.md`) | Alerta |
+| Letra grande (22 px el texto) y frases de ayuda en cada pantalla, siempre activas, sin botón para cambiarlas | Accesibilidad cognitiva (W3C COGA) para personas mayores; un ajuste más en el menú es una cosa más que aprender | Todas |
 | "Deshacer" después de marcar una pastilla | Si se marca por error, se puede corregir (Nielsen: control y libertad del usuario) | Inicio |

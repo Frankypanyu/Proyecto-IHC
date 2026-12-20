@@ -3,8 +3,7 @@
      recordatorios: [{ id, para, nombre, dosis, hora: "16:00" }]   (se repiten todos los días)
      tomas:         { "2026-12-20": { idRecordatorio: "09:05" } }   (qué se tomó cada día y a qué hora)
      avisados:      { "2026-12-20": { idRecordatorio: true } }      (para no repetir la alerta)
-     pospuestos:    { idRecordatorio: milisegundos }                (botón "Recordarme en 10 minutos")
-     ajustes:       { letra: true/false, lectura: true/false } */
+     pospuestos:    { idRecordatorio: milisegundos }                (botón "Recordarme en 10 minutos") */
 
 (function () {
   const DIEZ_MINUTOS = 10 * 60 * 1000;
@@ -243,21 +242,7 @@
     document.getElementById('sin-resultados').hidden = encontrados.length > 0 || texto === '';
   }
 
-  // ---------- Menú: ajustes y mis recordatorios ----------
-  function aplicarAjustes() {
-    const ajustes = Datos.leer('ajustes', { letra: false, lectura: false });
-    document.documentElement.dataset.letra = ajustes.letra ? 'grande' : 'normal';
-    document.documentElement.dataset.lectura = ajustes.lectura ? 'facil' : 'normal';
-    document.getElementById('ajuste-letra').checked = ajustes.letra;
-    document.getElementById('ajuste-lectura').checked = ajustes.lectura;
-  }
-  function guardarAjuste(nombre, valor) {
-    const ajustes = Datos.leer('ajustes', { letra: false, lectura: false });
-    ajustes[nombre] = valor;
-    Datos.guardar('ajustes', ajustes);
-    aplicarAjustes();
-  }
-
+  // ---------- Menú: mis recordatorios ----------
   function pintarMenu() {
     const lista = document.getElementById('lista-todos');
     const todos = recordatorios().slice().sort(function (a, b) { return a.hora.localeCompare(b.hora); });
@@ -386,15 +371,12 @@
   // ---------- Arranque ----------
   document.addEventListener('DOMContentLoaded', function () {
     cargarEjemplosSiEsLaPrimeraVez();
-    aplicarAjustes();
     prepararFormulario();
     prepararAlerta();
     pintarInicio();
     pintarMenu();
 
     document.getElementById('campo-buscar').addEventListener('input', pintarBusqueda);
-    document.getElementById('ajuste-letra').addEventListener('change', function (e) { guardarAjuste('letra', e.target.checked); });
-    document.getElementById('ajuste-lectura').addEventListener('change', function (e) { guardarAjuste('lectura', e.target.checked); });
     document.getElementById('boton-avisos').addEventListener('click', function () {
       Notification.requestPermission().then(pintarEstadoAvisos);
     });

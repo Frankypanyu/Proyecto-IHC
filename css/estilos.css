@@ -72,9 +72,8 @@ h2.fecha { font-size: var(--font-size-big); font-weight: 500; text-transform: up
 h3 { font-size: var(--font-size-body); font-weight: 500; margin: var(--space-lg) 0 var(--space-sm); }
 .subtitulo { margin: 0 0 var(--space-md); font-size: var(--font-size-body); }
 
-/* Ayudas de "Lectura fácil": solo se ven cuando el modo está activo. */
-.ayuda { display: none; color: var(--color-on-surface-muted); margin: 0 0 var(--space-md); }
-html[data-lectura="facil"] .ayuda { display: block; }
+/* Ayudas de lectura fácil (W3C COGA): una frase corta que dice qué hacer en cada pantalla. Siempre visibles. */
+.ayuda { color: var(--color-on-surface-muted); margin: 0 0 var(--space-md); }
 
 /* ---------- Tarjeta de recordatorio activo (flecha verde a la izquierda, como el Figma) ---------- */
 .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
@@ -91,6 +90,8 @@ html[data-lectura="facil"] .ayuda { display: block; }
 .recordatorio .flecha {
   flex: 0 0 var(--flecha-ancho);
   display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
   align-items: center;
   justify-content: center;
   border: none;
@@ -125,9 +126,8 @@ html[data-lectura="facil"] .ayuda { display: block; }
 .recordatorio .estado { font-size: var(--font-size-label); font-weight: var(--font-weight-bold); margin-top: var(--space-xs); }
 .recordatorio.atrasada .cuerpo { background: var(--color-error-bg); }
 .recordatorio.atrasada .estado { color: var(--color-error); }
-.texto-flecha { display: none; }
-html[data-lectura="facil"] .recordatorio .flecha { flex-direction: column; gap: var(--space-xs); }
-html[data-lectura="facil"] .texto-flecha { display: block; font-size: var(--font-size-label); font-weight: var(--font-weight-bold); }
+/* La palabra "Tomada" debajo de la flecha: el ícono solo no basta para saber qué hace. */
+.texto-flecha { font-size: var(--font-size-label); font-weight: var(--font-weight-bold); }
 
 /* ---------- Tarjeta de pastilla ya tomada (gris con visto verde) ---------- */
 .tomada-hora { margin: 0 0 var(--space-xs); font-size: var(--font-size-label); }
@@ -270,7 +270,7 @@ fieldset.campo { border: none; padding: 0; margin-left: 0; margin-right: 0; }
 .aviso[hidden] { display: none; }
 .aviso .enlace { color: var(--color-accent); }
 
-/* ---------- Menú y ajustes ---------- */
+/* ---------- Menú ---------- */
 .opcion {
   display: flex;
   align-items: center;
@@ -284,32 +284,6 @@ fieldset.campo { border: none; padding: 0; margin-left: 0; margin-right: 0; }
 }
 .opcion .texto strong { display: block; }
 .opcion .texto span { display: block; font-size: var(--font-size-label); color: var(--color-on-surface-muted); }
-
-/* Interruptor grande (checkbox con apariencia de switch, sigue siendo un checkbox para lectores de pantalla). */
-.interruptor {
-  appearance: none;
-  flex: 0 0 auto;
-  width: 64px;
-  height: 36px;
-  margin: 0;
-  border-radius: var(--rounded-pill);
-  background: var(--color-line);
-  position: relative;
-  cursor: pointer;
-}
-.interruptor::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--rounded-pill);
-  background: var(--color-surface);
-  transition: left 0.15s ease;
-}
-.interruptor:checked { background: var(--color-primary); }
-.interruptor:checked::after { left: 32px; }
 
 .fila-lista {
   display: flex;

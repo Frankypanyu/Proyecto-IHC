@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- data-vista="celular": el Figma de MediFácil es solo de teléfono; en el computador se ve dentro de un marco
-     de celular (docs/DESIGN.md, sección Layout). data-letra y data-lectura los cambia el menú de ajustes. -->
+     de celular (docs/DESIGN.md, sección Layout). La letra grande y las ayudas de lectura fácil están siempre activas. -->
 <html lang="es" data-vista="celular">
 <head>
   <meta charset="utf-8">
@@ -37,7 +37,7 @@
   </svg>
 
   <header class="barra">
-    <a class="icono-boton" href="#/menu" aria-label="Menú y ajustes">
+    <a class="icono-boton" href="#/menu" aria-label="Menú">
       <svg aria-hidden="true"><use href="#icono-menu"/></svg>
     </a>
     <a class="logo" href="#/inicio" aria-label="MediFácil, ir al inicio"><span aria-hidden="true">M</span></a>
@@ -107,19 +107,9 @@
       </div>
     </section>
 
-    <!-- Pantalla 4: Menú (las tres rayas del Figma): ajustes de accesibilidad (H6), avisos (H7) y mis recordatorios. -->
+    <!-- Pantalla 4: Menú (las tres rayas del Figma): avisos y mis recordatorios (H7). -->
     <section data-pantalla="menu">
       <h2>Menú</h2>
-
-      <h3>Ajustes para leer mejor</h3>
-      <label class="opcion" for="ajuste-letra">
-        <span class="texto"><strong>Letra grande</strong><span>Todo se ve más grande.</span></span>
-        <input class="interruptor" type="checkbox" id="ajuste-letra">
-      </label>
-      <label class="opcion" for="ajuste-lectura">
-        <span class="texto"><strong>Lectura fácil</strong><span>Muestra ayudas y palabras en los botones.</span></span>
-        <input class="interruptor" type="checkbox" id="ajuste-lectura">
-      </label>
 
       <h3>Avisos</h3>
       <div class="opcion">

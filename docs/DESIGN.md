@@ -21,17 +21,17 @@ colors:
 typography:
   title:
     fontFamily: Inter, Segoe UI, Arial
-    fontSize: 24px
+    fontSize: 30px
     fontWeight: 700
     lineHeight: 1.25
   body:
     fontFamily: Inter, Segoe UI, Arial
-    fontSize: 18px
+    fontSize: 22px
     fontWeight: 400
     lineHeight: 1.5
   label:
     fontFamily: Inter, Segoe UI, Arial
-    fontSize: 16px
+    fontSize: 20px
     fontWeight: 700
     lineHeight: 1.3
 rounded:
@@ -45,7 +45,7 @@ spacing:
   md: 16px
   lg: 24px
   xl: 32px
-  touch-target: 48px
+  touch-target: 60px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -85,7 +85,7 @@ Para personas mayores que deben recordar varias pastillas al día. Debe sentirse
 
 ## Typography
 
-El Figma usa una sans-serif tipo Inter. Usamos Inter si está instalada y si no Segoe UI o Arial, para no depender de internet. Tamaños: fecha 28 px, títulos 24 px, texto 18 px, etiquetas 16 px (nada menor). Con **Letra grande** todo sube un 25 % (34, 30, 22 y 20 px).
+El Figma usa una sans-serif tipo Inter. Usamos Inter si está instalada y si no Segoe UI o Arial, para no depender de internet. Letra grande siempre, sin ajuste para cambiarla: fecha 34 px, títulos 30 px, texto 22 px, etiquetas 20 px (nada menor).
 
 ## Layout
 
@@ -107,7 +107,8 @@ Celular primero (390 px de ancho), una columna.
 ## Do's and Don'ts
 
 - Sí: un solo botón principal por pantalla.
-- Sí: objetivos táctiles de 48 px o más y letra de 16 px o más.
+- Sí: objetivos táctiles de 60 px o más y letra de 20 px o más.
+- Sí: una frase corta de ayuda arriba de cada pantalla que dice qué hacer.
 - No: comunicar algo solo con color (agregar texto o ícono).
 - Sí: toda acción importante se puede deshacer o pide confirmación (borrar).
 - No: tiempos cortos. Los avisos duran 8 segundos y la alerta no se cierra sola.

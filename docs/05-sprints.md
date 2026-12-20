@@ -39,7 +39,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 ### Al cerrar: qué sigue y qué nos frena
 
-Sigue el sprint 2 (alerta, buscar, ajustes de lectura, borrar). Freno conocido: una web no puede avisar con la app cerrada.
+Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno conocido: una web no puede avisar con la app cerrada.
 
 ## Sprint 2 (semana 13)
 
@@ -51,7 +51,7 @@ Sigue el sprint 2 (alerta, buscar, ajustes de lectura, borrar). Freno conocido: 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
 | H5 | Pantalla "Buscar una pastilla" (lupa) con su hora y si ya se tomó hoy. | TODO: nombre | Ver historial |
-| H6 | Menú → "Letra grande" (todo +25 %) y "Lectura fácil" (ayudas y la palabra "Tomada" en la flecha). Se guardan. | TODO: nombre | Ídem |
+| H6 | Letra grande y lectura fácil siempre activas (texto de 22 px, botones de 60 px, ayudas en cada pantalla y la palabra "Tomada" en la flecha). Primero fueron interruptores en el Menú; el equipo decidió dejarlas fijas y sin botón. | TODO: nombre | Ídem |
 | H7 | Menú → "Mis recordatorios" con "Borrar" y confirmación. | TODO: nombre | Ídem |
 | H8 | "Alerta Crítica" dentro de la app cada vez que llega la hora, con pitido, vibración, "Ya me la tomé" y "Recordarme en 10 minutos". Notificación del navegador si se activan los avisos. Botón "Probar la alerta" en el Menú. | TODO: nombre | Ídem |
 
@@ -67,6 +67,7 @@ Sigue el sprint 2 (alerta, buscar, ajustes de lectura, borrar). Freno conocido: 
 |---|---|---|
 | La alerta sale dentro de la app, no en la pantalla de bloqueo | La dejamos | Una web no puede escribir en la pantalla de bloqueo; la notificación del navegador es lo más cercano |
 | Botones "Ya me la tomé" y "Recordarme en 10 minutos" en la alerta | La dejamos | El Figma solo muestra el aviso; sin estos botones no hay cómo responder (sin dato de usuarios) |
+| Letra grande y lectura fácil fijas, sin interruptores | La dejamos | Decisión del equipo: un ajuste más es una cosa más que aprender para una persona mayor (sin dato de usuarios) |
 | Menú y búsqueda no estaban dibujados | La dejamos | El Figma tiene los íconos, no las pantallas |
 
 ### Fidelidad al cerrar el sprint
