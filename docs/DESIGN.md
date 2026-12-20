@@ -1,39 +1,43 @@
 ---
 version: alpha
-name: TODO nombre de la app
-description: TODO una frase sobre cómo debe sentirse la interfaz (por ejemplo, "clara y tranquila, para estudiantes con prisa").
+name: MediFácil
+description: Tranquila, grande y sin sorpresas, para personas mayores que toman varias pastillas al día.
 colors:
-  primary: "#8f0000"
+  primary: "#1e7b34"
   on-primary: "#ffffff"
   surface: "#ffffff"
-  surface-alt: "#f6f1f1"
-  on-surface: "#222222"
-  on-surface-muted: "#555555"
-  line: "#cccccc"
-  success: "#2e7d32"
-  error: "#c62828"
+  surface-alt: "#e3e3e3"
+  on-surface: "#1a1a1a"
+  on-surface-muted: "#4a4a4a"
+  line: "#c4c4c4"
+  success: "#1e7b34"
+  error: "#b3261e"
+  error-bg: "#fde8e7"
+  accent: "#7ed389"
+  on-accent: "#0f3d1a"
   focus: "#1565c0"
-  frame: "#222222"
-  backdrop: "#e6e6e6"
+  frame: "#8aa3b8"
+  backdrop: "#2a2a2a"
 typography:
   title:
-    fontFamily: Arial
+    fontFamily: Inter, Segoe UI, Arial
     fontSize: 24px
     fontWeight: 700
     lineHeight: 1.25
   body:
-    fontFamily: Arial
+    fontFamily: Inter, Segoe UI, Arial
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: Arial
+    fontFamily: Inter, Segoe UI, Arial
     fontSize: 16px
     fontWeight: 700
     lineHeight: 1.3
 rounded:
   sm: 4px
-  md: 8px
+  md: 12px
+  pill: 999px
   frame: 44px
 spacing:
   xs: 4px
@@ -41,7 +45,7 @@ spacing:
   md: 16px
   lg: 24px
   xl: 32px
-  touch-target: 44px
+  touch-target: 48px
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -50,7 +54,7 @@ components:
     rounded: "{rounded.md}"
     height: 48px
   card:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.surface-alt}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
     padding: 16px
@@ -65,38 +69,45 @@ components:
 
 # DESIGN.md
 
-Sistema visual de la app, en el formato [DESIGN.md](https://github.com/google-labs-code/design.md). El agente lo lee antes de escribir CSS. Los valores del encabezado son los normativos y deben coincidir con `css/tokens.css`.
-
-TODO: reemplacen los valores de ejemplo del encabezado por los de su Figma (en Figma: seleccionar un elemento → panel derecho → Fill, Text y Auto layout). Los de ejemplo son los colores de la UDLA.
+Sistema visual de MediFácil, en el formato [DESIGN.md](https://github.com/google-labs-code/design.md). Los valores del encabezado son los normativos y coinciden con `css/tokens.css`.
 
 ## Overview
 
-TODO: cómo debe sentirse la interfaz y para quién (de su persona).
+Para personas mayores que deben recordar varias pastillas al día. Debe sentirse tranquila y obvia: pocas cosas por pantalla, letra grande, tarjetas anchas y un solo verde que indica "acción" o "hecho".
 
 ## Colors
 
-TODO: para qué se usa cada color (por ejemplo, "primary solo para el botón principal de cada pantalla"). Revisen el contraste del texto con [WebAIM](https://webaim.org/resources/contrastchecker/): 4,5:1 como mínimo.
+- **accent `#7ed389`** (verde claro del Figma): logo "M" y franja de la flecha de cada tarjeta. Solo decorativo o con ícono oscuro encima (`on-accent`), nunca texto blanco.
+- **primary `#1e7b34`**: botón principal de cada pantalla, visto de "tomada" e interruptores. El verde claro del Figma con texto blanco no llega a 4,5:1, por eso los botones usan este verde más oscuro (5,4:1 con blanco).
+- **surface-alt `#e3e3e3`**: fondo gris de las tarjetas, como en el Figma.
+- **error `#b3261e`** y **error-bg `#fde8e7`**: mensajes de error y tarjeta de pastilla atrasada (siempre con texto que lo dice).
+- **frame `#8aa3b8`** y **backdrop `#2a2a2a`**: marco de celular en el computador, como el marco del Figma.
 
 ## Typography
 
-TODO: qué tipografía usa su Figma y en qué tamaños. Si es de Google Fonts, el agente la carga desde `index.html`; si no, usen Arial.
+El Figma usa una sans-serif tipo Inter. Usamos Inter si está instalada y si no Segoe UI o Arial, para no depender de internet. Tamaños: fecha 28 px, títulos 24 px, texto 18 px, etiquetas 16 px (nada menor). Con **Letra grande** todo sube un 25 % (34, 30, 22 y 20 px).
 
 ## Layout
 
 Celular primero (390 px de ancho), una columna.
 
-**Vista:** TODO: elijan una y borren la otra.
-
-- `todas`: su Figma tiene versión de computador o la app debe verse bien en los dos. Describan cómo cambia en escritorio.
-- `celular`: su Figma es solo de teléfono. No se diseña versión de escritorio: en el computador la app se ve dentro de un marco de celular (`phone-frame`). Se activa con `data-vista="celular"` en la etiqueta `<html>` de `index.html`.
+**Vista:** celular. El Figma es solo de teléfono: en el computador la app se ve dentro de un marco de celular (`phone-frame`), con `data-vista="celular"` en `<html>`.
 
 ## Components
 
-TODO: botones, tarjetas, campos y mensajes de su Figma, con sus estados (normal, presionado, desactivado, error).
+- **Barra superior:** menú, logo "M" y lupa, fija arriba (sticky).
+- **Tarjeta de recordatorio activo:** franja verde con flecha a la izquierda (botón "Ya me tomé ..."), nombre en el centro, hora con reloj arriba a la derecha y estado en texto ("Pendiente" o "Ya es hora de tomarla"). Atrasada: fondo rosado.
+- **Tarjeta de pastilla tomada:** gris, nombre al centro, visto verde, enlace "No la tomé, deshacer". Encima: "Tomada a las ...".
+- **Botón Agregar Recordatorio:** gris claro, ancho completo, con "+".
+- **Botón principal:** verde oscuro con texto blanco; secundario: borde verde; peligro: borde rojo ("Borrar").
+- **Campos:** etiqueta en negrita, ejemplo debajo y error en rojo que dice cómo corregir.
+- **Alerta Crítica:** caja blanca sobre fondo oscuro, ícono de alerta rojo, dos botones apilados.
+- **Aviso:** franja oscura abajo, 8 segundos, con "Deshacer" cuando aplica.
 
 ## Do's and Don'ts
 
 - Sí: un solo botón principal por pantalla.
-- Sí: objetivos táctiles de 44 px o más y letra de 16 px o más.
+- Sí: objetivos táctiles de 48 px o más y letra de 16 px o más.
 - No: comunicar algo solo con color (agregar texto o ícono).
-- TODO: sus propias reglas.
+- Sí: toda acción importante se puede deshacer o pide confirmación (borrar).
+- No: tiempos cortos. Los avisos duran 8 segundos y la alerta no se cierra sola.

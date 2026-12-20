@@ -6,7 +6,7 @@
    PREFIJO separa los datos de esta app de los de otras apps abiertas en el mismo navegador:
    cámbienlo por el nombre corto de su proyecto. */
 const Datos = (function () {
-  const PREFIJO = 'mi-proyecto-hci:';
+  const PREFIJO = 'medifacil:';
 
   function leer(clave, porDefecto) {
     try {

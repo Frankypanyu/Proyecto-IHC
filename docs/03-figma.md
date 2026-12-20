@@ -1,32 +1,45 @@
 # 03. Prototipo de Figma
 
-- **Enlace al archivo de Figma** (con permiso de vista): TODO
-- **Flujo principal** (en orden): TODO: pantalla 1 → pantalla 2 → pantalla 3
+- **Enlace al archivo de Figma** (con permiso de vista): TODO: pegar el enlace de compartir del Figma.
+- **Flujo principal** (en orden): Inicio (Hoy) → Alerta Crítica cuando llega la hora → marcar la pastilla como tomada → aparece en "Pastillas ya tomadas".
 
 ## Pantallas
 
-Por cada pantalla del flujo principal: una captura en `docs/figma/` (en Figma: seleccionar el marco → Export → PNG) y sus textos exactos. El agente usa estos textos tal cual.
+![Pantalla de inicio y alerta en la pantalla de bloqueo](figma/inicio-y-alerta.png)
 
-### Pantalla 1: TODO nombre
+### Pantalla 1: Inicio (Hoy)
 
-![TODO nombre](figma/TODO.png)
+- **Para qué sirve:** ver de un vistazo qué pastillas faltan hoy y cuáles ya se tomaron.
+- **Textos exactos:** "HOY, DOMINGO 4 DE OCTUBRE" (la fecha del día), "Recordatorios Activos", tarjeta "Presion Arterial - Carvedil 25mg" con la hora "16:00 PM", botón "Agregar Recordatorio", "Pastillas ya tomadas", "Tomada a las 9:00 AM", tarjeta "Paracetamol 500 mg" con un visto verde.
+- **Barra de arriba:** menú (tres rayas) a la izquierda, logo "M" verde al centro, lupa a la derecha.
+- **Qué pasa al tocar cada botón:**
+  - Flecha verde de la tarjeta: la pastilla pasa a "Pastillas ya tomadas" con la hora en que se tomó.
+  - "Agregar Recordatorio": abre la pantalla para crear un recordatorio.
+  - Lupa: buscar una pastilla. Menú: ajustes.
 
-- **Para qué sirve:** TODO
-- **Textos exactos** (títulos, botones, etiquetas, mensajes): TODO
-- **Qué pasa al tocar cada botón:** TODO: "Continuar" lleva a la pantalla 2
+### Pantalla 2: Alerta Crítica (pantalla de bloqueo del celular)
 
-### Pantalla 2: TODO nombre
+- **Para qué sirve:** avisar a la hora de la pastilla aunque la persona no esté mirando la app.
+- **Textos exactos:** "Alerta Crítica", "Recordatorio Activo - Debes tomar Cardevil 25 mg".
+- **Qué pasa al tocarla:** abre la app para marcar la pastilla.
 
-![TODO nombre](figma/TODO.png)
+### Pantallas que no estaban en el Figma
 
-- **Para qué sirve:** TODO
-- **Textos exactos:** TODO
-- **Qué pasa al tocar cada botón:** TODO
+El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no sus pantallas. Las construimos con lo mínimo y los textos más cortos posibles:
 
-Copien el bloque para cada pantalla. Incluyan también los mensajes de error y de confirmación.
+- **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora"; botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla." y "Elige la hora. Toca el campo y escoge horas y minutos." Confirmación: "Listo. Te avisaremos todos los días a las 4:00 PM."
+- **Buscar una pastilla:** campo "Escribe el nombre"; sin resultados: "No encontramos esa pastilla. Revisa cómo está escrita."
+- **Menú:** "Ajustes para leer mejor" (Letra grande, Lectura fácil), "Avisos" (Activar, Probar la alerta), "Mis recordatorios" (Borrar), botón "Listo".
+- **En la alerta:** botones "Ya me la tomé" y "Recordarme en 10 minutos".
+- **Al marcar una pastilla:** "¡Muy bien! Tomaste Carvedilol 25 mg." con "Deshacer".
 
-## Cambios del P2 respecto a la interfaz original
+## Cambios respecto al Figma
 
-| Cambio | Dato que lo justifica (con su n) | Pantalla |
+| Cambio | Por qué | Pantalla |
 |---|---|---|
-| TODO | TODO | TODO |
+| "16:00 PM" se muestra como "4:00 PM" | "16:00 PM" mezcla el formato de 24 y 12 horas; se presta a confusión | Inicio |
+| "Carvedil" y "Cardevil" se escriben "Carvedilol" | Es el nombre real del medicamento; en el Figma estaba escrito de dos formas distintas | Inicio y alerta |
+| La tarjeta dice "Pendiente" o "Ya es hora de tomarla" y se pone rosada cuando ya pasó la hora | No comunicar el estado solo con color (DESIGN.md) | Inicio |
+| La flecha verde se puede tocar además de deslizar | Deslizar es difícil para manos con temblor; tocar es más fácil | Inicio |
+| La alerta sale dentro de la app y, si se activan los avisos, como notificación del navegador | Una web no puede escribir en la pantalla de bloqueo como una app nativa (`docs/07-tecnologia.md`) | Alerta |
+| "Deshacer" después de marcar una pastilla | Si se marca por error, se puede corregir (Nielsen: control y libertad del usuario) | Inicio |

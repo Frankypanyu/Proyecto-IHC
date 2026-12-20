@@ -2,11 +2,11 @@
 
 ## Nombre de la aplicación
 
-TODO: el nombre que aparece en su Figma.
+MediFácil
 
 ## El problema
 
-TODO: en dos o tres frases, qué intenta hacer el usuario, dónde lo hace hoy y qué le cuesta. Es la "puerta de Norman" que eligieron en el Progreso 1.
+Las personas mayores que toman varias pastillas al día necesitan acordarse de cada una a su hora y saber si ya se la tomaron. Si se olvidan, se saltan una dosis o la repiten por no estar seguros. (Equipo: completen aquí dónde lo hacen hoy y qué les cuesta, con lo que vieron en el P1.)
 
 ## La interfaz original
 
@@ -26,4 +26,8 @@ Los cinco puntos del Progreso 3 (no se cambian):
 
 ## Fuera de alcance
 
-TODO: lo que deciden no construir (por ejemplo, inicio de sesión real o pagos), para que el agente no lo agregue.
+- Inicio de sesión y cuentas: los datos quedan solo en el celular de la persona.
+- Avisos con la app cerrada (push desde un servidor): necesitaría servidor o app nativa.
+- Base de datos de medicamentos, interacciones o recetas médicas.
+- Horarios distintos por día de la semana: cada recordatorio es diario.
+- Cuenta de familiar o cuidador que vea las tomas.

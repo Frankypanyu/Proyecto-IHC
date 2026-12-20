@@ -1,0 +1,422 @@
+/* Lógica de MediFácil.
+   Datos que se guardan en el navegador (con js/datos.js):
+     recordatorios: [{ id, para, nombre, dosis, hora: "16:00" }]   (se repiten todos los días)
+     tomas:         { "2026-12-20": { idRecordatorio: "09:05" } }   (qué se tomó cada día y a qué hora)
+     avisados:      { "2026-12-20": { idRecordatorio: true } }      (para no repetir la alerta)
+     pospuestos:    { idRecordatorio: milisegundos }                (botón "Recordarme en 10 minutos")
+     ajustes:       { letra: true/false, lectura: true/false } */
+
+(function () {
+  const DIEZ_MINUTOS = 10 * 60 * 1000;
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+    'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+  // ---------- Fechas y horas ----------
+  function dosDigitos(n) { return String(n).padStart(2, '0'); }
+  function claveDeHoy() {
+    const d = new Date();
+    return d.getFullYear() + '-' + dosDigitos(d.getMonth() + 1) + '-' + dosDigitos(d.getDate());
+  }
+  function horaActual() {
+    const d = new Date();
+    return dosDigitos(d.getHours()) + ':' + dosDigitos(d.getMinutes());
+  }
+  // "16:00" -> "4:00 PM". El Figma decía "16:00 PM"; usamos el formato de 12 horas que se lee en el celular.
+  function horaBonita(hhmm) {
+    const partes = hhmm.split(':').map(Number);
+    const sufijo = partes[0] < 12 ? 'AM' : 'PM';
+    const hora12 = partes[0] % 12 === 0 ? 12 : partes[0] % 12;
+    return hora12 + ':' + dosDigitos(partes[1]) + ' ' + sufijo;
+  }
+  function textoFechaHoy() {
+    const d = new Date();
+    return 'Hoy, ' + DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+  }
+
+  // ---------- Datos ----------
+  function recordatorios() { return Datos.leer('recordatorios', []); }
+  function tomasDeHoy() { return Datos.leer('tomas', {})[claveDeHoy()] || {}; }
+
+  function guardarToma(id, hora) {
+    const tomas = Datos.leer('tomas', {});
+    const hoy = claveDeHoy();
+    tomas[hoy] = tomas[hoy] || {};
+    if (hora) { tomas[hoy][id] = hora; } else { delete tomas[hoy][id]; }
+    Datos.guardar('tomas', tomas);
+  }
+
+  // La primera vez se cargan los dos ejemplos del Figma, para que la app no se vea vacía en la demo.
+  function cargarEjemplosSiEsLaPrimeraVez() {
+    if (Datos.leer('iniciada', false)) return;
+    Datos.guardar('recordatorios', [
+      { id: 'r1', para: 'Presión Arterial', nombre: 'Carvedilol', dosis: '25 mg', hora: '16:00' },
+      { id: 'r2', para: '', nombre: 'Paracetamol', dosis: '500 mg', hora: '09:00' }
+    ]);
+    guardarToma('r2', '09:00');
+    Datos.guardar('iniciada', true);
+  }
+
+  // "Presión Arterial - Carvedilol 25 mg", igual que la tarjeta del Figma.
+  function nombreCompleto(r) {
+    const pastilla = (r.nombre + ' ' + (r.dosis || '')).trim();
+    return r.para ? r.para + ' - ' + pastilla : pastilla;
+  }
+  function nombreCorto(r) { return (r.nombre + ' ' + (r.dosis || '')).trim(); }
+
+  // ---------- Ayudantes de pantalla ----------
+  function crear(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+  function icono(nombre) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(svgNS, 'use');
+    use.setAttribute('href', '#icono-' + nombre);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // ---------- Pantalla de inicio ----------
+  function tarjetaActiva(r) {
+    const li = crear('li', 'recordatorio');
+    const atrasada = r.hora <= horaActual();
+    if (atrasada) li.classList.add('atrasada');
+
+    // La flecha verde del Figma: tocarla (o deslizar la tarjeta a la derecha) marca la pastilla como tomada.
+    const flecha = crear('button', 'flecha');
+    flecha.type = 'button';
+    flecha.setAttribute('aria-label', 'Ya me tomé ' + nombreCompleto(r));
+    flecha.appendChild(icono('flecha'));
+    const textoFlecha = crear('span', 'texto-flecha', 'Tomada');
+    textoFlecha.setAttribute('aria-hidden', 'true');
+    flecha.appendChild(textoFlecha);
+    flecha.addEventListener('click', function () { marcarTomada(r); });
+
+    const cuerpo = crear('div', 'cuerpo');
+    const hora = crear('span', 'hora');
+    hora.appendChild(icono('reloj'));
+    hora.appendChild(document.createTextNode(horaBonita(r.hora)));
+    cuerpo.appendChild(crear('span', 'nombre', nombreCompleto(r)));
+    // El estado va en texto y no solo con color (Do's and Don'ts de DESIGN.md).
+    cuerpo.appendChild(crear('span', 'estado', atrasada ? 'Ya es hora de tomarla' : 'Pendiente'));
+
+    li.appendChild(flecha);
+    li.appendChild(cuerpo);
+    li.appendChild(hora);
+    activarDeslizar(li, cuerpo, r);
+    return li;
+  }
+
+  // Deslizar la tarjeta hacia la derecha (como sugiere la flecha del Figma) también la marca.
+  function activarDeslizar(li, cuerpo, r) {
+    let inicioX = null;
+    cuerpo.addEventListener('pointerdown', function (e) { inicioX = e.clientX; cuerpo.setPointerCapture(e.pointerId); });
+    cuerpo.addEventListener('pointermove', function (e) {
+      if (inicioX === null) return;
+      const dx = Math.max(0, e.clientX - inicioX);
+      cuerpo.style.transform = 'translateX(' + dx + 'px)';
+    });
+    function soltar(e) {
+      if (inicioX === null) return;
+      const dx = e.clientX - inicioX;
+      inicioX = null;
+      cuerpo.style.transform = '';
+      if (dx > li.offsetWidth * 0.4) marcarTomada(r);
+    }
+    cuerpo.addEventListener('pointerup', soltar);
+    cuerpo.addEventListener('pointercancel', function () { inicioX = null; cuerpo.style.transform = ''; });
+  }
+
+  function tarjetaTomada(r, hora) {
+    const li = crear('li');
+    li.appendChild(crear('p', 'tomada-hora', 'Tomada a las ' + horaBonita(hora)));
+    const caja = crear('div', 'tomada');
+    caja.appendChild(crear('span', 'nombre', nombreCompleto(r)));
+    caja.appendChild(icono('visto'));
+    const deshacer = crear('button', 'enlace deshacer', 'No la tomé, deshacer');
+    deshacer.type = 'button';
+    deshacer.addEventListener('click', function () {
+      guardarToma(r.id, null);
+      pintarInicio();
+      mostrarAviso(nombreCorto(r) + ' volvió a Recordatorios Activos.');
+    });
+    caja.appendChild(deshacer);
+    li.appendChild(caja);
+    return li;
+  }
+
+  function pintarInicio() {
+    document.getElementById('fecha-hoy').textContent = textoFechaHoy();
+    const tomas = tomasDeHoy();
+    const todos = recordatorios().slice().sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    const activos = todos.filter(function (r) { return !tomas[r.id]; });
+    const tomados = todos.filter(function (r) { return tomas[r.id]; });
+
+    const listaActivos = document.getElementById('lista-activos');
+    listaActivos.replaceChildren.apply(listaActivos, activos.map(tarjetaActiva));
+    document.getElementById('sin-activos').hidden = activos.length > 0;
+
+    const listaTomadas = document.getElementById('lista-tomadas');
+    listaTomadas.replaceChildren.apply(listaTomadas, tomados.map(function (r) { return tarjetaTomada(r, tomas[r.id]); }));
+    document.getElementById('sin-tomadas').hidden = tomados.length > 0;
+  }
+
+  function marcarTomada(r) {
+    guardarToma(r.id, horaActual());
+    cerrarAlerta();
+    pintarInicio();
+    pintarMenu();
+    mostrarAviso('¡Muy bien! Tomaste ' + nombreCorto(r) + '.', function () {
+      guardarToma(r.id, null);
+      pintarInicio();
+    });
+  }
+
+  // ---------- Aviso corto con "Deshacer" ----------
+  let temporizadorAviso = null;
+  function mostrarAviso(texto, alDeshacer) {
+    const aviso = document.getElementById('aviso');
+    const boton = document.getElementById('aviso-deshacer');
+    document.getElementById('aviso-texto').textContent = texto;
+    boton.hidden = !alDeshacer;
+    boton.onclick = function () {
+      aviso.hidden = true;
+      if (alDeshacer) alDeshacer();
+    };
+    aviso.hidden = false;
+    clearTimeout(temporizadorAviso);
+    // 8 segundos: tiempo suficiente para leer con calma (COGA: no apurar al usuario).
+    temporizadorAviso = setTimeout(function () { aviso.hidden = true; }, 8000);
+  }
+
+  // ---------- Agregar recordatorio ----------
+  function marcarError(idCampo, idError, hayError) {
+    document.getElementById(idCampo).setAttribute('aria-invalid', hayError ? 'true' : 'false');
+    document.getElementById(idError).classList.toggle('visible', hayError);
+  }
+
+  function prepararFormulario() {
+    const form = document.getElementById('form-agregar');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nombre = form.nombre.value.trim();
+      const hora = form.hora.value;
+      marcarError('campo-nombre', 'error-nombre', !nombre);
+      marcarError('campo-hora', 'error-hora', !hora);
+      if (!nombre) { form.nombre.focus(); return; }
+      if (!hora) { form.hora.focus(); return; }
+
+      const lista = recordatorios();
+      const nuevo = { id: 'r' + Date.now(), para: form.para.value.trim(), nombre: nombre, dosis: form.dosis.value.trim(), hora: hora };
+      lista.push(nuevo);
+      Datos.guardar('recordatorios', lista);
+      // Si la hora ya pasó hoy, no lanzamos la alerta de golpe: se avisa desde mañana.
+      if (hora <= horaActual()) marcarAvisado(nuevo.id);
+      form.reset();
+      pintarInicio();
+      irA('inicio');
+      mostrarAviso('Listo. Te avisaremos todos los días a las ' + horaBonita(hora) + '.');
+    });
+  }
+
+  // ---------- Buscar ----------
+  function pintarBusqueda() {
+    const texto = document.getElementById('campo-buscar').value.trim().toLowerCase();
+    const tomas = tomasDeHoy();
+    const encontrados = recordatorios().filter(function (r) {
+      return nombreCompleto(r).toLowerCase().indexOf(texto) !== -1;
+    });
+    const lista = document.getElementById('lista-busqueda');
+    lista.replaceChildren.apply(lista, encontrados.map(function (r) {
+      const li = crear('li', 'fila-lista');
+      const dato = crear('div', 'dato');
+      dato.appendChild(crear('strong', '', nombreCompleto(r)));
+      dato.appendChild(crear('span', '', horaBonita(r.hora) + ' · ' + (tomas[r.id] ? 'Ya la tomaste hoy' : 'Todavía no la tomas hoy')));
+      li.appendChild(dato);
+      return li;
+    }));
+    document.getElementById('sin-resultados').hidden = encontrados.length > 0 || texto === '';
+  }
+
+  // ---------- Menú: ajustes y mis recordatorios ----------
+  function aplicarAjustes() {
+    const ajustes = Datos.leer('ajustes', { letra: false, lectura: false });
+    document.documentElement.dataset.letra = ajustes.letra ? 'grande' : 'normal';
+    document.documentElement.dataset.lectura = ajustes.lectura ? 'facil' : 'normal';
+    document.getElementById('ajuste-letra').checked = ajustes.letra;
+    document.getElementById('ajuste-lectura').checked = ajustes.lectura;
+  }
+  function guardarAjuste(nombre, valor) {
+    const ajustes = Datos.leer('ajustes', { letra: false, lectura: false });
+    ajustes[nombre] = valor;
+    Datos.guardar('ajustes', ajustes);
+    aplicarAjustes();
+  }
+
+  function pintarMenu() {
+    const lista = document.getElementById('lista-todos');
+    const todos = recordatorios().slice().sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+    lista.replaceChildren.apply(lista, todos.map(function (r) {
+      const li = crear('li', 'fila-lista');
+      const dato = crear('div', 'dato');
+      dato.appendChild(crear('strong', '', nombreCompleto(r)));
+      dato.appendChild(crear('span', '', 'Todos los días, ' + horaBonita(r.hora)));
+      const borrar = crear('button', 'boton peligro', 'Borrar');
+      borrar.type = 'button';
+      borrar.setAttribute('aria-label', 'Borrar ' + nombreCompleto(r));
+      borrar.addEventListener('click', function () {
+        // Pedimos confirmación porque borrar no se puede deshacer (prevención de errores, Nielsen 5).
+        if (!confirm('¿Borrar el recordatorio de ' + nombreCorto(r) + '?')) return;
+        Datos.guardar('recordatorios', recordatorios().filter(function (x) { return x.id !== r.id; }));
+        pintarMenu();
+        pintarInicio();
+        mostrarAviso('Borraste el recordatorio de ' + nombreCorto(r) + '.');
+      });
+      li.appendChild(dato);
+      li.appendChild(borrar);
+      return li;
+    }));
+    document.getElementById('sin-recordatorios').hidden = todos.length > 0;
+    pintarEstadoAvisos();
+  }
+
+  function pintarEstadoAvisos() {
+    const estado = document.getElementById('estado-avisos');
+    const boton = document.getElementById('boton-avisos');
+    if (!('Notification' in window)) {
+      estado.textContent = 'Este navegador no permite avisos. Deja la app abierta para ver la alerta.';
+      boton.hidden = true;
+    } else if (Notification.permission === 'granted') {
+      estado.textContent = 'Activados. Deja la app abierta en segundo plano.';
+      boton.hidden = true;
+    } else if (Notification.permission === 'denied') {
+      estado.textContent = 'Están bloqueados. Actívalos en los ajustes del navegador.';
+      boton.hidden = true;
+    } else {
+      boton.hidden = false;
+    }
+  }
+
+  // ---------- Alerta crítica ----------
+  let alertaAbierta = null;
+
+  function marcarAvisado(id) {
+    const avisados = Datos.leer('avisados', {});
+    const hoy = claveDeHoy();
+    avisados[hoy] = avisados[hoy] || {};
+    avisados[hoy][id] = true;
+    Datos.guardar('avisados', { [hoy]: avisados[hoy] }); // solo guardamos el día de hoy
+  }
+  function yaAvisado(id) { return !!(Datos.leer('avisados', {})[claveDeHoy()] || {})[id]; }
+
+  function abrirAlerta(r) {
+    alertaAbierta = r;
+    document.getElementById('alerta-pastilla').textContent = nombreCorto(r);
+    document.body.scrollTop = 0; // dentro del marco de celular la alerta se ubica arriba del contenido
+    document.getElementById('alerta').hidden = false;
+    document.getElementById('alerta-tomar').focus();
+    if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+    sonar();
+    // Si la app está en segundo plano y el permiso está dado, también sale como notificación del sistema.
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+      new Notification('Alerta Crítica · MediFácil', {
+        body: 'Recordatorio Activo - Debes tomar ' + nombreCorto(r),
+        icon: 'img/icono-192.png',
+        requireInteraction: true
+      });
+    }
+  }
+  function cerrarAlerta() {
+    alertaAbierta = null;
+    document.getElementById('alerta').hidden = true;
+  }
+
+  // Un pitido corto con el audio del navegador (sin archivos de sonido).
+  function sonar() {
+    try {
+      const Contexto = window.AudioContext || window.webkitAudioContext;
+      const ctx = new Contexto();
+      const osc = ctx.createOscillator();
+      osc.frequency.value = 880;
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.4);
+    } catch (e) { /* si el navegador no deja sonar, la alerta igual se ve */ }
+  }
+
+  // Cada 20 segundos revisamos si llegó la hora de alguna pastilla que no se ha tomado.
+  function revisarHoras() {
+    if (alertaAbierta) return;
+    const ahora = horaActual();
+    const tomas = tomasDeHoy();
+    const pospuestos = Datos.leer('pospuestos', {});
+    const pendiente = recordatorios().find(function (r) {
+      if (tomas[r.id] || r.hora > ahora) return false;
+      if (pospuestos[r.id]) return Date.now() >= pospuestos[r.id];
+      return !yaAvisado(r.id);
+    });
+    if (pendiente) {
+      marcarAvisado(pendiente.id);
+      delete pospuestos[pendiente.id];
+      Datos.guardar('pospuestos', pospuestos);
+      abrirAlerta(pendiente);
+    }
+    pintarInicio(); // también actualiza "Ya es hora de tomarla" y la fecha si cambió el día
+  }
+
+  function prepararAlerta() {
+    document.getElementById('alerta-tomar').addEventListener('click', function () {
+      if (alertaAbierta) marcarTomada(alertaAbierta);
+    });
+    document.getElementById('alerta-luego').addEventListener('click', function () {
+      const r = alertaAbierta;
+      const pospuestos = Datos.leer('pospuestos', {});
+      pospuestos[r.id] = Date.now() + DIEZ_MINUTOS;
+      Datos.guardar('pospuestos', pospuestos);
+      cerrarAlerta();
+      mostrarAviso('Te volvemos a avisar en 10 minutos.');
+    });
+  }
+
+  // ---------- Arranque ----------
+  document.addEventListener('DOMContentLoaded', function () {
+    cargarEjemplosSiEsLaPrimeraVez();
+    aplicarAjustes();
+    prepararFormulario();
+    prepararAlerta();
+    pintarInicio();
+    pintarMenu();
+
+    document.getElementById('campo-buscar').addEventListener('input', pintarBusqueda);
+    document.getElementById('ajuste-letra').addEventListener('change', function (e) { guardarAjuste('letra', e.target.checked); });
+    document.getElementById('ajuste-lectura').addEventListener('change', function (e) { guardarAjuste('lectura', e.target.checked); });
+    document.getElementById('boton-avisos').addEventListener('click', function () {
+      Notification.requestPermission().then(pintarEstadoAvisos);
+    });
+    document.getElementById('boton-probar-alerta').addEventListener('click', function () {
+      const primero = recordatorios().find(function (r) { return !tomasDeHoy()[r.id]; }) || recordatorios()[0];
+      if (primero) abrirAlerta(primero);
+      else mostrarAviso('Primero agrega un recordatorio.');
+    });
+
+    // Al entrar a una pantalla, la repintamos con los datos al día.
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#/buscar') { document.getElementById('campo-buscar').value = ''; pintarBusqueda(); }
+      if (location.hash === '#/menu') pintarMenu();
+      if (location.hash === '#/inicio' || location.hash === '') pintarInicio();
+      if (location.hash === '#/agregar') {
+        marcarError('campo-nombre', 'error-nombre', false);
+        marcarError('campo-hora', 'error-hora', false);
+      }
+    });
+
+    revisarHoras();
+    setInterval(revisarHoras, 20000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) revisarHoras(); });
+  });
+})();

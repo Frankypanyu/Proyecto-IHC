@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<!-- data-vista="todas": la app se adapta al celular y al computador.
-     data-vista="celular": su Figma es solo de teléfono; en el computador se ve dentro de un marco de celular
-     (lo decide docs/DESIGN.md, sección Layout). -->
-<html lang="es" data-vista="todas">
+<!-- data-vista="celular": el Figma de MediFácil es solo de teléfono; en el computador se ve dentro de un marco
+     de celular (docs/DESIGN.md, sección Layout). data-letra y data-lectura los cambia el menú de ajustes. -->
+<html lang="es" data-vista="celular">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyecto HCI</title>
-  <!-- Para instalarla en el celular (Agregar a pantalla de inicio): nombre e ícono en manifest.json e img/. -->
+  <title>MediFácil</title>
+  <meta name="description" content="MediFácil: recordatorios de pastillas fáciles de usar para personas mayores.">
   <script>
-    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea
-    // y marca un error en la consola, así que en ese caso no se agrega.
+    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea.
     if (location.protocol !== 'file:') {
       const manifiesto = document.createElement('link');
       manifiesto.rel = 'manifest';
@@ -20,53 +18,147 @@
   </script>
   <link rel="icon" href="img/icono-192.png">
   <link rel="apple-touch-icon" href="img/icono-192.png">
-  <meta name="theme-color" content="#8f0000">
+  <meta name="theme-color" content="#1e7b34">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- Iconos reutilizables (se usan con <use href="#icono-...">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icono-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icono-buscar" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M15.5 15.5 21 21"/></symbol>
+    <symbol id="icono-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="icono-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 9v4l2.5 2M5 4 2.5 6.5M19 4l2.5 2.5"/></symbol>
+    <symbol id="icono-visto" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="icono-alerta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></symbol>
+    <symbol id="icono-volver" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  </svg>
+
   <header class="barra">
-    <h1>Proyecto HCI</h1>
+    <a class="icono-boton" href="#/menu" aria-label="Menú y ajustes">
+      <svg aria-hidden="true"><use href="#icono-menu"/></svg>
+    </a>
+    <a class="logo" href="#/inicio" aria-label="MediFácil, ir al inicio"><span aria-hidden="true">M</span></a>
+    <a class="icono-boton" href="#/buscar" aria-label="Buscar una pastilla">
+      <svg aria-hidden="true"><use href="#icono-buscar"/></svg>
+    </a>
   </header>
 
   <main>
-    <!-- Una <section data-pantalla="..."> por pantalla del Figma (docs/03-figma.md).
-         El agente reemplaza estas dos pantallas de muestra con las del proyecto. -->
+    <!-- Pantalla 1 del Figma: Hoy (recordatorios activos y pastillas ya tomadas). Historias H1, H2, H3. -->
     <section data-pantalla="inicio">
-      <h2>La plantilla funciona</h2>
-      <div class="tarjeta">
-        <p>Si ven esta página publicada, GitHub Pages está listo.</p>
-        <p>Siguiente paso: llenen los archivos de la carpeta <code>docs/</code> y pidan al agente la primera historia con <code>prompts/01-arrancar.md</code>.</p>
+      <h2 class="fecha" id="fecha-hoy">Hoy</h2>
+      <p class="subtitulo">Recordatorios Activos</p>
+      <p class="ayuda">Cuando te tomes la pastilla, toca la flecha verde.</p>
+
+      <ul class="lista" id="lista-activos"></ul>
+      <p class="vacio" id="sin-activos" hidden>No te falta ninguna pastilla hoy.</p>
+
+      <a class="boton agregar" href="#/agregar"><span class="mas" aria-hidden="true">+</span> Agregar Recordatorio</a>
+
+      <h3>Pastillas ya tomadas</h3>
+      <ul class="lista" id="lista-tomadas"></ul>
+      <p class="vacio" id="sin-tomadas">Todavía no has tomado pastillas hoy.</p>
+    </section>
+
+    <!-- Pantalla 2: Agregar Recordatorio (H4). Pocos campos, uno por bloque, con ejemplo en cada uno. -->
+    <section data-pantalla="agregar">
+      <h2>Agregar Recordatorio</h2>
+      <p class="ayuda">Escribe el nombre de la pastilla y la hora. Luego toca "Guardar recordatorio".</p>
+      <form id="form-agregar" novalidate>
+        <div class="campo">
+          <label for="campo-para">¿Para qué es? <span class="pista">Opcional. Ejemplo: Presión Arterial</span></label>
+          <input id="campo-para" name="para" type="text" autocomplete="off" maxlength="40">
+        </div>
+        <div class="campo">
+          <label for="campo-nombre">Nombre de la pastilla <span class="pista">Ejemplo: Carvedilol</span></label>
+          <input id="campo-nombre" name="nombre" type="text" autocomplete="off" maxlength="40" aria-describedby="error-nombre">
+          <p class="error" id="error-nombre" role="alert">Escribe el nombre de la pastilla.</p>
+        </div>
+        <div class="campo">
+          <label for="campo-dosis">Dosis <span class="pista">Opcional. Ejemplo: 25 mg</span></label>
+          <input id="campo-dosis" name="dosis" type="text" autocomplete="off" maxlength="20">
+        </div>
+        <div class="campo">
+          <label for="campo-hora">Hora <span class="pista">Te avisamos todos los días a esta hora.</span></label>
+          <input id="campo-hora" name="hora" type="time" aria-describedby="error-hora">
+          <p class="error" id="error-hora" role="alert">Elige la hora. Toca el campo y escoge horas y minutos.</p>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="#/inicio">Cancelar</a>
+          <button class="boton principal" type="submit">Guardar recordatorio</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Pantalla 3: Buscar (la lupa del Figma). H5. -->
+    <section data-pantalla="buscar">
+      <h2>Buscar una pastilla</h2>
+      <div class="campo">
+        <label for="campo-buscar">Escribe el nombre</label>
+        <input id="campo-buscar" type="search" autocomplete="off">
       </div>
+      <ul class="lista" id="lista-busqueda" aria-live="polite"></ul>
+      <p class="vacio" id="sin-resultados" hidden>No encontramos esa pastilla. Revisa cómo está escrita.</p>
       <div class="acciones">
-        <a class="boton principal" href="#/prueba">Probar la navegación</a>
+        <a class="boton" href="#/inicio"><svg width="20" height="20" aria-hidden="true"><use href="#icono-volver"/></svg> Volver</a>
       </div>
     </section>
 
-    <section data-pantalla="prueba">
-      <h2>Segunda pantalla</h2>
-      <p>Esta pantalla se abrió con el enlace <code>#/prueba</code>. Así se conectan las pantallas del flujo.</p>
-      <p>Veces que abrieron esta pantalla en este navegador: <strong id="contador">0</strong> (se guarda con <code>js/datos.js</code>).</p>
+    <!-- Pantalla 4: Menú (las tres rayas del Figma): ajustes de accesibilidad (H6), avisos (H7) y mis recordatorios. -->
+    <section data-pantalla="menu">
+      <h2>Menú</h2>
+
+      <h3>Ajustes para leer mejor</h3>
+      <label class="opcion" for="ajuste-letra">
+        <span class="texto"><strong>Letra grande</strong><span>Todo se ve más grande.</span></span>
+        <input class="interruptor" type="checkbox" id="ajuste-letra">
+      </label>
+      <label class="opcion" for="ajuste-lectura">
+        <span class="texto"><strong>Lectura fácil</strong><span>Muestra ayudas y palabras en los botones.</span></span>
+        <input class="interruptor" type="checkbox" id="ajuste-lectura">
+      </label>
+
+      <h3>Avisos</h3>
+      <div class="opcion">
+        <span class="texto"><strong>Avisos en el celular</strong><span id="estado-avisos">Te avisamos aunque no estés mirando la app.</span></span>
+        <button class="boton" type="button" id="boton-avisos">Activar</button>
+      </div>
+      <button class="boton ancho" type="button" id="boton-probar-alerta">Probar la alerta</button>
+
+      <h3>Mis recordatorios</h3>
+      <ul class="lista" id="lista-todos"></ul>
+      <p class="vacio" id="sin-recordatorios" hidden>No tienes recordatorios.</p>
+
       <div class="acciones">
-        <a class="boton" href="#/inicio">Volver</a>
+        <a class="boton principal" href="#/inicio">Listo</a>
       </div>
     </section>
   </main>
 
+  <!-- Mensaje corto de confirmación, con "Deshacer" (control del usuario, Nielsen 3). -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden>
+    <span id="aviso-texto"></span>
+    <button class="enlace" type="button" id="aviso-deshacer" hidden>Deshacer</button>
+  </div>
+
+  <!-- Alerta crítica (segunda pantalla del Figma): aparece cuando llega la hora de una pastilla. H8. -->
+  <div class="alerta-fondo" id="alerta" hidden>
+    <div class="alerta" role="alertdialog" aria-modal="true" aria-labelledby="alerta-titulo">
+      <p class="etiqueta"><svg aria-hidden="true"><use href="#icono-alerta"/></svg> Alerta Crítica</p>
+      <h2 id="alerta-titulo">Recordatorio Activo - Debes tomar <span id="alerta-pastilla"></span></h2>
+      <div class="acciones">
+        <button class="boton principal" type="button" id="alerta-tomar">Ya me la tomé</button>
+        <button class="boton" type="button" id="alerta-luego">Recordarme en 10 minutos</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
   <script src="js/datos.js"></script>
   <script src="js/app.js"></script>
-  <script>
-    // Muestra de cómo guardar un dato: borrar cuando el agente construya la primera historia.
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#/prueba') {
-        const veces = Datos.leer('visitas', 0) + 1;
-        Datos.guardar('visitas', veces);
-        document.getElementById('contador').textContent = veces;
-      }
-    });
-  </script>
+  <script src="js/medifacil.js"></script>
 </body>
 </html>

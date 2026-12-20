@@ -1,30 +1,36 @@
-/* Variables de diseño. Salen de docs/DESIGN.md: si cambian un valor, cámbienlo en los dos.
+/* Variables de diseño de MediFácil. Salen de docs/DESIGN.md: si cambian un valor, cámbienlo en los dos.
    Los componentes usan estas variables; no escriban colores ni tamaños sueltos en estilos.css. */
 :root {
-  /* Colores */
-  --color-primary: #8f0000;
+  /* Colores (del Figma: verde del logo y de la flecha, tarjetas grises, fondo blanco) */
+  --color-primary: #1e7b34;        /* verde oscuro: botones con texto blanco (contraste 5,4:1) */
   --color-on-primary: #ffffff;
+  --color-accent: #7ed389;         /* verde claro del Figma: logo y franja de la flecha */
+  --color-on-accent: #0f3d1a;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f1f1;
-  --color-on-surface: #222222;
-  --color-on-surface-muted: #555555;
-  --color-line: #cccccc;
-  --color-success: #2e7d32;
-  --color-error: #c62828;
+  --color-surface-alt: #e3e3e3;    /* gris de las tarjetas del Figma */
+  --color-on-surface: #1a1a1a;
+  --color-on-surface-muted: #4a4a4a;
+  --color-line: #c4c4c4;
+  --color-success: #1e7b34;
+  --color-error: #b3261e;
+  --color-error-bg: #fde8e7;
   --color-focus: #1565c0;
+  --color-overlay: rgba(0, 0, 0, 0.45);
 
-  /* Tipografía */
-  --font-family: Arial, Helvetica, sans-serif;
+  /* Tipografía (el Figma usa una sans-serif tipo Inter; usamos la del sistema para no depender de internet) */
+  --font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-size-big: 28px;
   --font-size-title: 24px;
   --font-size-body: 18px;
   --font-size-label: 16px;
   --font-weight-bold: 700;
-  --line-height-title: 1.25;
+  --line-height-title: 1.2;
   --line-height-body: 1.5;
 
   /* Radios */
   --rounded-sm: 4px;
-  --rounded-md: 8px;
+  --rounded-md: 12px;
+  --rounded-pill: 999px;
 
   /* Espaciado */
   --space-xs: 4px;
@@ -32,14 +38,26 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --touch-target: 44px;
+  --touch-target: 48px;
+  --flecha-ancho: 64px;
+  --logo-size: 44px;
   --content-width: 640px;
 
   /* Marco de celular (solo con data-vista="celular", en pantallas anchas) */
-  --color-frame: #222222;
-  --color-backdrop: #e6e6e6;
+  --color-frame: #8aa3b8;
+  --color-backdrop: #2a2a2a;
   --frame-width: 390px;
   --frame-height: 844px;
   --frame-border: 12px;
   --rounded-frame: 44px;
+}
+
+/* Modo "Letra grande" (ajuste de accesibilidad cognitiva, W3C COGA): todo crece un 25 %. */
+html[data-letra="grande"] {
+  --font-size-big: 34px;
+  --font-size-title: 30px;
+  --font-size-body: 22px;
+  --font-size-label: 20px;
+  --touch-target: 60px;
+  --flecha-ancho: 76px;
 }

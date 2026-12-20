@@ -1,13 +1,22 @@
-# Proyecto del Progreso 3 de HCI (UDLA)
+**URL:** https://frankypanyu.github.io/Proyecto-IHC/
 
-Plantilla para construir, por sprints y con ayuda de la IA, la aplicación web de su proyecto: la misma interfaz que evaluaron en el Progreso 1 y midieron en el Progreso 2, ahora funcionando.
+# MediFácil
 
-> Ejemplo completo (caso del cubículo de la biblioteca): [hci-proyecto-ejemplo](https://github.com/AndSanG/hci-proyecto-ejemplo), [ver publicado](https://andsang.github.io/hci-proyecto-ejemplo/)
+Aplicación web que ayuda a las personas mayores a recordar a qué hora tomar cada pastilla y a marcar las que ya tomaron. Proyecto del Progreso 3 de HCI (UDLA).
 
-<!-- Al usar la plantilla, cambien el título por el nombre de su app y completen esta línea: -->
 **Equipo:** TODO: NRC, número de equipo e integrantes.
 
-**URL:** TODO: su URL publicada
+**Repositorio:** https://github.com/Frankypanyu/Proyecto-IHC
+
+## Qué hace
+
+- **Inicio (Hoy):** la fecha, las pastillas que faltan ("Recordatorios Activos") y las que ya se tomaron, con su hora.
+- **Marcar como tomada:** tocar (o deslizar) la flecha verde. Se puede deshacer.
+- **Agregar Recordatorio:** nombre, dosis y hora; se repite todos los días.
+- **Alerta Crítica:** a la hora de la pastilla, con "Ya me la tomé" y "Recordarme en 10 minutos".
+- **Buscar** (lupa) y **Menú** (tres rayas): Letra grande, Lectura fácil, avisos y borrar recordatorios.
+
+Cómo se ejecuta, cómo se publica y dónde está cada parte: [docs/07-tecnologia.md](docs/07-tecnologia.md).
 
 ## Qué va dónde
 
