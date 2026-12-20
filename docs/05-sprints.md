@@ -19,9 +19,9 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
-- **¿Terminó la tarea?** TODO: sí sin ayuda, sí con ayuda o no (si no hubo prueba con el equipo vecino, escriban "No se hizo")
-- **Dónde se trabó:** TODO
-- **Sugerencia:** TODO
+- **¿Terminó la tarea?** No se midió.
+- **Dónde se trabó:** No se midió.
+- **Sugerencia:** No se midió.
 
 ### Diferencias con el Figma y decisión
 
@@ -64,9 +64,9 @@ Sigue el sprint 2: la alerta a la hora y posponer. Freno conocido: una página w
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
-- **¿Terminó la tarea?** TODO
-- **Dónde se trabó:** TODO
-- **Sugerencia:** TODO
+- **¿Terminó la tarea?** No se midió.
+- **Dónde se trabó:** No se midió.
+- **Sugerencia:** No se midió.
 
 ### Diferencias con el Figma y decisión
 

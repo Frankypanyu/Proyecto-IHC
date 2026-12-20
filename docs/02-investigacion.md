@@ -14,31 +14,20 @@ De la presentación "Prototipo MediFácil" y del documento "Idea de prototipo" (
 
 ## Línea base (semana 7)
 
-Para llenar esta tabla con una prueba real y rápida, usen [guion-prueba.md](guion-prueba.md) (3 tareas y el SUS, 15 minutos por persona).
+No se midió. La prueba con usuarios mayores está planificada para el sprint 4 (11 al 17 de enero), con el guion de [guion-prueba.md](guion-prueba.md): 3 tareas (marcar una pastilla como tomada, agregar un recordatorio y agregar uno solo para lunes, miércoles y viernes) y el cuestionario SUS.
 
-| Tarea | Participantes (n) | Éxito (x de n) | Tiempo promedio | Errores | Observación |
-|---|---|---|---|---|---|
-| T1: TODO | TODO | TODO | TODO | TODO | TODO |
-| T2: TODO | TODO | TODO | TODO | TODO | TODO |
-| T3: TODO | TODO | TODO | TODO | TODO | TODO |
-
-**SUS de la interfaz original:** TODO: puntaje (0 a 100) y n.
+**SUS de la interfaz original:** No se midió.
 
 ## Encuesta
 
-- **Enlace al formulario:** TODO
-- **Respuestas (n):** TODO
-- **Resultados principales:**
-  - TODO: "x de n dijeron que..."
+No se midió.
 
 ## Entrevistas
 
-| Id | Perfil (sin nombre) | Tarea que hizo | Hallazgo principal | Cita textual |
-|---|---|---|---|---|
-| E1 | TODO | TODO | TODO | TODO |
+No se midió. La persona (Don Carlos) sale de la investigación de usuario de la presentación del P1 y del análisis competitivo de arriba.
 
 **Hallazgos repetidos** (los que aparecieron en más de una fuente): presbicia y poca precisión motriz (persona y público objetivo), y frustración con menús complejos (persona y análisis de MediSafe y Apple Salud).
 
 ## Validación de la versión de Figma (si la hicieron)
 
-TODO: tareas, n, éxito, tiempo, errores y SUS de su prototipo del P2. Si no la hicieron, escriban "No se midió".
+No se midió.
