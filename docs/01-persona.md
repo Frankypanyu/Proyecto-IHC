@@ -17,15 +17,15 @@ Son las 4 de la tarde y Don Carlos está viendo la televisión. El celular suena
 
 ## Hallazgos de la evaluación heurística (Nielsen)
 
-Revisión heurística del prototipo de Figma, tomada del Taller ágil (columna "Origen").
+Revisión heurística del prototipo de Figma, tomada del Taller ágil (columna "Origen"). La gravedad es una inspección (escala de Nielsen: 0 no es problema, 4 catástrofe), no un resultado de pruebas con usuarios. Se asignó al construir la app (20 de diciembre) pensando en Don Carlos; el equipo la puede ajustar.
 
 | # | Heurística | Problema observado (pantalla y elemento) | Gravedad (0 a 4) |
 |---|---|---|---|
-| 1 | Reconocer antes que recordar | Inicio, tarjeta del recordatorio: la flecha de deslizar no indica qué hace. | TODO: gravedad |
-| 2 | Consistencia y estándares | Alerta e inicio: la alerta dice "Cardevil" y el inicio "Carvedil" (el mismo medicamento escrito de dos formas). | TODO: gravedad |
-| 3 | Consistencia y estándares | Inicio, tarjeta: la hora dice "16:00 PM" (mezcla formato de 24 y de 12 horas). | TODO: gravedad |
-| 4 | Accesibilidad / diseño estético | Inicio: el botón "Agregar Recordatorio" es gris claro y casi no se ve. | TODO: gravedad |
-| 5 | Control y libertad del usuario; prevención de errores | No hay forma de corregir ni borrar un recordatorio. | TODO: gravedad |
+| 1 | Reconocer antes que recordar | Inicio, tarjeta del recordatorio: la flecha de deslizar no indica qué hace. | 3: es la acción principal de la app; sin entenderla no se registra la toma |
+| 2 | Consistencia y estándares | Alerta e inicio: la alerta dice "Cardevil" y el inicio "Carvedil" (el mismo medicamento escrito de dos formas). | 3: en un medicamento, dos nombres distintos pueden hacer dudar de cuál tomar |
+| 3 | Consistencia y estándares | Inicio, tarjeta: la hora dice "16:00 PM" (mezcla formato de 24 y de 12 horas). | 2: confunde, pero el contexto de la tarde ayuda a entenderla |
+| 4 | Accesibilidad / diseño estético | Inicio: el botón "Agregar Recordatorio" es gris claro y casi no se ve. | 3: es la puerta para crear recordatorios; con presbicia no se ve |
+| 5 | Control y libertad del usuario; prevención de errores | No hay forma de corregir ni borrar un recordatorio. | 2: hay que pedir ayuda para corregir, pero no impide la tarea principal |
 
 ## Patrones de Tidwell que usaron o propusieron
 

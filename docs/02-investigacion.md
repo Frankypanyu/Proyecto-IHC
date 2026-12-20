@@ -14,6 +14,8 @@ De la presentación "Prototipo MediFácil" y del documento "Idea de prototipo" (
 
 ## Línea base (semana 7)
 
+Para llenar esta tabla con una prueba real y rápida, usen [guion-prueba.md](guion-prueba.md) (3 tareas y el SUS, 15 minutos por persona).
+
 | Tarea | Participantes (n) | Éxito (x de n) | Tiempo promedio | Errores | Observación |
 |---|---|---|---|---|---|
 | T1: TODO | TODO | TODO | TODO | TODO | TODO |

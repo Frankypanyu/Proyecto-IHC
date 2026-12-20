@@ -19,7 +19,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
-- **¿Terminó la tarea?** TODO: sí sin ayuda, sí con ayuda o no
+- **¿Terminó la tarea?** TODO: sí sin ayuda, sí con ayuda o no (si no hubo prueba con el equipo vecino, escriban "No se hizo")
 - **Dónde se trabó:** TODO
 - **Sugerencia:** TODO
 
@@ -36,8 +36,8 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve** (baja, media o alta): TODO
-- **Qué hace** (baja, media o alta): TODO
+- **Cómo se ve** (baja, media o alta): alta. Misma estructura, colores, tarjetas y textos del Figma; las diferencias están en la tabla de arriba.
+- **Qué hace** (baja, media o alta): alta. El flujo principal (ver, agregar y marcar) funciona de punta a punta y se guarda.
 
 ### Al cerrar: qué sigue y qué nos frena
 
@@ -79,8 +79,8 @@ Sigue el sprint 2: la alerta a la hora y posponer. Freno conocido: una página w
 
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve** (baja, media o alta): TODO
-- **Qué hace** (baja, media o alta): TODO
+- **Cómo se ve** (baja, media o alta): alta. La alerta usa los mismos textos del Figma, pero dentro de la app y no en la pantalla de bloqueo.
+- **Qué hace** (baja, media o alta): media-alta. La alerta, posponer, días, editar e historial funcionan; con la app cerrada del todo no hay aviso.
 
 ### Al cerrar: qué sigue y qué nos frena
 
