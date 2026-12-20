@@ -1,6 +1,7 @@
 # 03. Prototipo de Figma
 
-- **Enlace al archivo de Figma** (con permiso de vista): TODO: pegar el enlace de compartir del Figma.
+- **Enlace al archivo de Figma** (con permiso de vista): <https://www.figma.com/design/Af45SPsBtimMmGcvi5cShU/Sin-t%C3%ADtulo?node-id=0-1&t=Qt5Q2iLofeGyID3q-1>
+- **Video del prototipo:** <https://youtu.be/ObE3qwekemc>
 - **Flujo principal** (en orden): Inicio (Hoy) → Alerta Crítica cuando llega la hora → marcar la pastilla como tomada → aparece en "Pastillas ya tomadas".
 
 ## Pantallas
@@ -13,7 +14,7 @@
 - **Textos exactos:** "HOY, DOMINGO 4 DE OCTUBRE" (la fecha del día), "Recordatorios Activos", tarjeta "Presion Arterial - Carvedil 25mg" con la hora "16:00 PM", botón "Agregar Recordatorio", "Pastillas ya tomadas", "Tomada a las 9:00 AM", tarjeta "Paracetamol 500 mg" con un visto verde.
 - **Barra de arriba:** menú (tres rayas) a la izquierda, logo "M" verde al centro, lupa a la derecha.
 - **Qué pasa al tocar cada botón:**
-  - Flecha verde de la tarjeta: la pastilla pasa a "Pastillas ya tomadas" con la hora en que se tomó.
+  - Flecha verde de la tarjeta (en la app dice "Ya la tomé"): la pastilla pasa a "Pastillas ya tomadas" con la hora en que se tomó.
   - "Agregar Recordatorio": abre la pantalla para crear un recordatorio.
   - Lupa: buscar una pastilla. Menú: avisos y mis recordatorios.
 
@@ -29,8 +30,10 @@ El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no s
 
 - **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora", "¿Qué días?" ("Todos los días" o "Solo algunos días", con Lunes a Domingo); botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla.", "Elige la hora. Toca el campo y escoge horas y minutos." y "Elige al menos un día. Toca el nombre del día." Confirmación: "Listo. Te avisaremos lunes, miércoles y viernes a las 8:00 PM." (o "todos los días").
 - **Buscar una pastilla:** campo "Escribe el nombre"; sin resultados: "No encontramos esa pastilla. Revisa cómo está escrita."
-- **Menú:** "Avisos" (Activar, Probar la alerta), "Mis recordatorios" (Borrar), botón "Listo".
-- **En la alerta:** botones "Ya me la tomé" y "Recordarme en 10 minutos".
+- **Menú:** "Avisos" (Activar, Probar la alerta), "Historial" ("Ver las pastillas de los últimos 7 días"), "Mis recordatorios" ("Editar", "Borrar"), botón "Listo".
+- **Editar Recordatorio:** el mismo formulario, ya lleno, con el botón "Guardar cambios". Confirmación: "Guardaste los cambios. Te avisaremos ...".
+- **Historial de 7 días:** cada día ("Hoy", "Ayer", "Viernes 18 de diciembre"...) con "Tomada a las ..." o "No marcaste pastillas este día."
+- **En la alerta:** botones "Ya me la tomé" y "Posponer 10 minutos" (H5). Al posponer: "Pospuesta. Te volvemos a avisar en 10 minutos."
 - **Al marcar una pastilla:** "¡Muy bien! Tomaste Carvedilol 25 mg." con "Deshacer".
 
 ## Cambios respecto al Figma
@@ -40,7 +43,7 @@ El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no s
 | "16:00 PM" se muestra como "4:00 PM" | "16:00 PM" mezcla el formato de 24 y 12 horas; se presta a confusión | Inicio |
 | "Carvedil" y "Cardevil" se escriben "Carvedilol" | Es el nombre real del medicamento; en el Figma estaba escrito de dos formas distintas | Inicio y alerta |
 | La tarjeta dice "Pendiente" o "Ya es hora de tomarla" y se pone rosada cuando ya pasó la hora | No comunicar el estado solo con color (DESIGN.md) | Inicio |
-| La flecha verde se puede tocar además de deslizar | Deslizar es difícil para manos con temblor; tocar es más fácil | Inicio |
+| La flecha verde dice "Ya la tomé" y se puede tocar además de deslizar | Revisión heurística del Taller ágil: la flecha no indica qué hace (H3); persona con motricidad fina reducida | Inicio |
 | La alerta sale dentro de la app y, si se activan los avisos, como notificación del navegador | Una web no puede escribir en la pantalla de bloqueo como una app nativa (`docs/07-tecnologia.md`) | Alerta |
-| Letra grande (22 px el texto) y frases de ayuda en cada pantalla, siempre activas, sin botón para cambiarlas | Accesibilidad cognitiva (W3C COGA) para personas mayores; un ajuste más en el menú es una cosa más que aprender | Todas |
+| Letra grande (24 px = 18 pt el texto) y frases de ayuda en cada pantalla, siempre activas, sin botón para cambiarlas | Accesibilidad cognitiva (W3C COGA) para personas mayores; un ajuste más en el menú es una cosa más que aprender | Todas |
 | "Deshacer" después de marcar una pastilla | Si se marca por error, se puede corregir (Nielsen: control y libertad del usuario) | Inicio |

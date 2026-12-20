@@ -6,13 +6,15 @@ MediFácil
 
 ## El problema
 
-Las personas mayores que toman varias pastillas al día necesitan acordarse de cada una a su hora y saber si ya se la tomaron. Si se olvidan, se saltan una dosis o la repiten por no estar seguros. (Equipo: completen aquí dónde lo hacen hoy y qué les cuesta, con lo que vieron en el P1.)
+Las personas mayores que toman varias pastillas al día necesitan acordarse de cada una a su hora y saber si ya se la tomaron. Si se olvidan, se saltan una dosis o la repiten por no estar seguros. Las apps de recordatorios que existen (MediSafe, MyTherapy, Apple Salud) son complejas: muchas pantallas, menús ocultos, textos pequeños y botones que piden precisión. Eso aumenta la carga cognitiva de quien tiene presbicia o poca destreza digital ("Idea de prototipo", sección 1).
 
 ## La interfaz original
 
-- **Qué es:** TODO: sitio, app o máquina, con su enlace si existe.
-- **Tarea principal que evaluamos:** TODO: la tarea de las pruebas del P2 (por ejemplo, "reservar un cubículo para hoy").
-- **Captura:** TODO: subir a `docs/figma/original.png` y enlazarla aquí: `![Interfaz original](figma/original.png)`
+- **Qué es:** el prototipo de Figma de MediFácil que diseñamos en el P1 y el P2 ([Figma](https://www.figma.com/design/Af45SPsBtimMmGcvi5cShU/Sin-t%C3%ADtulo?node-id=0-1&t=Qt5Q2iLofeGyID3q-1), [video](https://youtu.be/ObE3qwekemc)), basado en el análisis de MediSafe, MyTherapy y Apple Salud (`docs/02-investigacion.md`).
+- **Tarea principal:** ver qué pastilla toca ahora, marcarla como tomada y agregar un recordatorio nuevo (flujo principal del Taller ágil: H1, H2 y H3).
+- **Captura:**
+
+  ![Prototipo de Figma: inicio y alerta en la pantalla de bloqueo](figma/inicio-y-alerta.png)
 
 ## Qué significa "funcionando" en este proyecto
 
@@ -30,4 +32,4 @@ Los cinco puntos del Progreso 3 (no se cambian):
 - Avisos con la app cerrada (push desde un servidor): necesitaría servidor o app nativa.
 - Base de datos de medicamentos, interacciones o recetas médicas.
 - Pastillas cada cierto número de horas (por ejemplo, cada 8 horas) o por un número de días: se crea un recordatorio por cada hora.
-- Cuenta de familiar o cuidador que vea las tomas.
+- Cuenta de familiar o cuidador que vea las tomas (H10, "No esta vez": necesita cuentas y otro dispositivo).

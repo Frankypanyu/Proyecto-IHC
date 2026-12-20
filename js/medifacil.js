@@ -4,7 +4,7 @@
                     (dias: 0 = domingo ... 6 = sábado; si no tiene "dias", toca todos los días)
      tomas:         { "2026-12-20": { idRecordatorio: "09:05" } }   (qué se tomó cada día y a qué hora)
      avisados:      { "2026-12-20": { idRecordatorio: true } }      (para no repetir la alerta)
-     pospuestos:    { idRecordatorio: milisegundos }                (botón "Recordarme en 10 minutos") */
+     pospuestos:    { idRecordatorio: milisegundos }                (botón "Posponer 10 minutos") */
 
 (function () {
   const DIEZ_MINUTOS = 10 * 60 * 1000;
@@ -57,6 +57,13 @@
     tomas[hoy] = tomas[hoy] || {};
     if (hora) { tomas[hoy][id] = hora; } else { delete tomas[hoy][id]; }
     Datos.guardar('tomas', tomas);
+    // El historial (H9) necesita el nombre aunque luego se borre o edite el recordatorio.
+    const r = recordatorios().find(function (x) { return x.id === id; });
+    if (r) {
+      const nombres = Datos.leer('nombresTomas', {});
+      nombres[id] = nombreCompleto(r);
+      Datos.guardar('nombresTomas', nombres);
+    }
   }
 
   // La primera vez se cargan los dos ejemplos del Figma, para que la app no se vea vacía en la demo.
@@ -100,12 +107,13 @@
     const atrasada = r.hora <= horaActual();
     if (atrasada) li.classList.add('atrasada');
 
-    // La flecha verde del Figma: tocarla (o deslizar la tarjeta a la derecha) marca la pastilla como tomada.
+    // La flecha verde del Figma, ahora con el texto "Ya la tomé" (H3: la flecha sola no decía qué hacía).
+    // Tocarla (o deslizar la tarjeta a la derecha) marca la pastilla como tomada.
     const flecha = crear('button', 'flecha');
     flecha.type = 'button';
-    flecha.setAttribute('aria-label', 'Ya me tomé ' + nombreCompleto(r));
+    flecha.setAttribute('aria-label', 'Ya la tomé: ' + nombreCompleto(r));
     flecha.appendChild(icono('flecha'));
-    const textoFlecha = crear('span', 'texto-flecha', 'Tomada');
+    const textoFlecha = crear('span', 'texto-flecha', 'Ya la tomé');
     textoFlecha.setAttribute('aria-hidden', 'true');
     flecha.appendChild(textoFlecha);
     flecha.addEventListener('click', function () { marcarTomada(r); });
@@ -229,17 +237,52 @@
       if (dias.length === 0) { form.querySelector('input[name="dia"]').focus(); return; }
 
       const lista = recordatorios();
-      const nuevo = { id: 'r' + Date.now(), para: form.para.value.trim(), nombre: nombre, dosis: form.dosis.value.trim(), hora: hora, dias: dias };
-      lista.push(nuevo);
+      const nuevo = { id: editandoId || 'r' + Date.now(), para: form.para.value.trim(), nombre: nombre, dosis: form.dosis.value.trim(), hora: hora, dias: dias };
+      const eraEdicion = !!editandoId;
+      if (eraEdicion) {
+        // Editar (H7): reemplazamos el recordatorio con el mismo id, así sus tomas de hoy se mantienen.
+        const i = lista.findIndex(function (x) { return x.id === editandoId; });
+        lista[i] = nuevo;
+      } else {
+        lista.push(nuevo);
+      }
       Datos.guardar('recordatorios', lista);
+      editandoId = null;
       // Si la hora ya pasó hoy, no lanzamos la alerta de golpe: se avisa desde el próximo día que toque.
       if (hora <= horaActual()) marcarAvisado(nuevo.id);
       form.reset();
       document.getElementById('dias-semana').hidden = true;
       pintarInicio();
       irA('inicio');
-      mostrarAviso('Listo. Te avisaremos ' + textoDias(nuevo) + ' a las ' + horaBonita(hora) + '.');
+      mostrarAviso((eraEdicion ? 'Guardaste los cambios. ' : 'Listo. ') + 'Te avisaremos ' + textoDias(nuevo) + ' a las ' + horaBonita(hora) + '.');
     });
+  }
+
+  // Deja el formulario vacío, para agregar uno nuevo.
+  function formularioNuevo() {
+    const form = document.getElementById('form-agregar');
+    form.reset();
+    document.getElementById('dias-semana').hidden = true;
+    document.getElementById('titulo-form').textContent = 'Agregar Recordatorio';
+    document.getElementById('boton-guardar').textContent = 'Guardar recordatorio';
+  }
+
+  // Llena el formulario con un recordatorio guardado, para corregirlo (H7).
+  function formularioEditar(r) {
+    const form = document.getElementById('form-agregar');
+    form.reset();
+    form.para.value = r.para || '';
+    form.nombre.value = r.nombre;
+    form.dosis.value = r.dosis || '';
+    form.hora.value = r.hora;
+    const todos = !r.dias || r.dias.length === 7;
+    form.querySelector('input[name="frecuencia"][value="' + (todos ? 'todos' : 'algunos') + '"]').checked = true;
+    form.querySelectorAll('input[name="dia"]').forEach(function (c) {
+      c.checked = !todos && r.dias.indexOf(Number(c.value)) !== -1;
+    });
+    document.getElementById('dias-semana').hidden = todos;
+    document.getElementById('titulo-form').textContent = 'Editar Recordatorio';
+    document.getElementById('boton-guardar').textContent = 'Guardar cambios';
   }
 
   // Devuelve los días elegidos: los 7 si es "Todos los días", o los que estén marcados.
@@ -277,6 +320,14 @@
       const dato = crear('div', 'dato');
       dato.appendChild(crear('strong', '', nombreCompleto(r)));
       dato.appendChild(crear('span', '', conMayuscula(textoDias(r)) + ', ' + horaBonita(r.hora)));
+      const editar = crear('button', 'boton', 'Editar');
+      editar.type = 'button';
+      editar.setAttribute('aria-label', 'Editar ' + nombreCompleto(r));
+      editar.addEventListener('click', function () {
+        editandoId = r.id;
+        formularioEditar(r);
+        irA('agregar');
+      });
       const borrar = crear('button', 'boton peligro', 'Borrar');
       borrar.type = 'button';
       borrar.setAttribute('aria-label', 'Borrar ' + nombreCompleto(r));
@@ -288,12 +339,51 @@
         pintarInicio();
         mostrarAviso('Borraste el recordatorio de ' + nombreCorto(r) + '.');
       });
+      const botones = crear('div', 'botones');
+      botones.appendChild(editar);
+      botones.appendChild(borrar);
       li.appendChild(dato);
-      li.appendChild(borrar);
+      li.appendChild(botones);
       return li;
     }));
     document.getElementById('sin-recordatorios').hidden = todos.length > 0;
     pintarEstadoAvisos();
+  }
+
+  // ---------- Historial de 7 días (H9) ----------
+  function pintarHistorial() {
+    const tomas = Datos.leer('tomas', {});
+    const nombres = Datos.leer('nombresTomas', {});
+    const actuales = recordatorios();
+    const contenedor = document.getElementById('lista-historial');
+    const bloques = [];
+    for (let atras = 0; atras < 7; atras++) {
+      const d = new Date();
+      d.setDate(d.getDate() - atras);
+      const clave = d.getFullYear() + '-' + dosDigitos(d.getMonth() + 1) + '-' + dosDigitos(d.getDate());
+      const titulo = (atras === 0 ? 'Hoy, ' : atras === 1 ? 'Ayer, ' : '') + DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+      const bloque = crear('div', 'dia-historial');
+      bloque.appendChild(crear('h3', '', conMayuscula(titulo)));
+      const delDia = tomas[clave] || {};
+      const ids = Object.keys(delDia).sort(function (a, b) { return delDia[a].localeCompare(delDia[b]); });
+      if (ids.length === 0) {
+        bloque.appendChild(crear('p', 'vacio', 'No marcaste pastillas este día.'));
+      } else {
+        const ul = crear('ul', 'lista');
+        ids.forEach(function (id) {
+          const r = actuales.find(function (x) { return x.id === id; });
+          const li = crear('li', 'fila-lista');
+          const dato = crear('div', 'dato');
+          dato.appendChild(crear('strong', '', nombres[id] || (r ? nombreCompleto(r) : 'Pastilla borrada')));
+          dato.appendChild(crear('span', '', 'Tomada a las ' + horaBonita(delDia[id])));
+          li.appendChild(dato);
+          ul.appendChild(li);
+        });
+        bloque.appendChild(ul);
+      }
+      bloques.push(bloque);
+    }
+    contenedor.replaceChildren.apply(contenedor, bloques);
   }
 
   function pintarEstadoAvisos() {
@@ -312,6 +402,9 @@
       boton.hidden = false;
     }
   }
+
+  // Id del recordatorio que se está editando (null = agregando uno nuevo).
+  let editandoId = null;
 
   // ---------- Alerta crítica ----------
   let alertaAbierta = null;
@@ -390,7 +483,7 @@
       pospuestos[r.id] = Date.now() + DIEZ_MINUTOS;
       Datos.guardar('pospuestos', pospuestos);
       cerrarAlerta();
-      mostrarAviso('Te volvemos a avisar en 10 minutos.');
+      mostrarAviso('Pospuesta. Te volvemos a avisar en 10 minutos.');
     });
   }
 
@@ -424,6 +517,10 @@
       if (location.hash === '#/buscar') { document.getElementById('campo-buscar').value = ''; pintarBusqueda(); }
       if (location.hash === '#/menu') pintarMenu();
       if (location.hash === '#/inicio' || location.hash === '') pintarInicio();
+      if (location.hash === '#/historial') pintarHistorial();
+      // Si no venimos de "Editar", el formulario empieza vacío; al salir del formulario se olvida la edición.
+      if (location.hash === '#/agregar' && !editandoId) formularioNuevo();
+      if (location.hash !== '#/agregar') editandoId = null;
       if (location.hash === '#/agregar') {
         marcarError('campo-nombre', 'error-nombre', false);
         marcarError('campo-hora', 'error-hora', false);

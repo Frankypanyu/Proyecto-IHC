@@ -26,7 +26,7 @@ typography:
     lineHeight: 1.25
   body:
     fontFamily: Inter, Segoe UI, Arial
-    fontSize: 22px
+    fontSize: 24px
     fontWeight: 400
     lineHeight: 1.5
   label:
@@ -85,7 +85,7 @@ Para personas mayores que deben recordar varias pastillas al día. Debe sentirse
 
 ## Typography
 
-El Figma usa una sans-serif tipo Inter. Usamos Inter si está instalada y si no Segoe UI o Arial, para no depender de internet. Letra grande siempre, sin ajuste para cambiarla: fecha 34 px, títulos 30 px, texto 22 px, etiquetas 20 px (nada menor).
+El Figma usa una sans-serif tipo Inter. Usamos Inter si está instalada y si no Segoe UI o Arial, para no depender de internet. Letra grande siempre, sin ajuste para cambiarla: fecha 34 px, títulos 30 px, texto 24 px (18 pt, criterio de H6), etiquetas 20 px (nada menor).
 
 ## Layout
 
@@ -96,7 +96,7 @@ Celular primero (390 px de ancho), una columna.
 ## Components
 
 - **Barra superior:** menú, logo "M" y lupa, fija arriba (sticky).
-- **Tarjeta de recordatorio activo:** franja verde con flecha a la izquierda (botón "Ya me tomé ..."), nombre en el centro, hora con reloj arriba a la derecha y estado en texto ("Pendiente" o "Ya es hora de tomarla"). Atrasada: fondo rosado.
+- **Tarjeta de recordatorio activo:** franja verde a la izquierda con flecha y el texto "Ya la tomé" (botón de todo el alto de la tarjeta), nombre en el centro, hora con reloj arriba a la derecha y estado en texto ("Pendiente" o "Ya es hora de tomarla"). Atrasada: fondo rosado.
 - **Tarjeta de pastilla tomada:** gris, nombre al centro, visto verde, enlace "No la tomé, deshacer". Encima: "Tomada a las ...".
 - **Botón Agregar Recordatorio:** gris claro, ancho completo, con "+".
 - **Botón principal:** verde oscuro con texto blanco; secundario: borde verde; peligro: borde rojo ("Borrar").

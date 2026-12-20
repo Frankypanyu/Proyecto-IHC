@@ -4,17 +4,19 @@
 
 Aplicación web que ayuda a las personas mayores a recordar a qué hora tomar cada pastilla y a marcar las que ya tomaron. Proyecto del Progreso 3 de HCI (UDLA).
 
-**Equipo:** TODO: NRC, número de equipo e integrantes.
+**Equipo:** NRC 5445, equipo 07: Micael Toro y Andrés Valarezo.
+
+**Figma:** <https://www.figma.com/design/Af45SPsBtimMmGcvi5cShU/Sin-t%C3%ADtulo?node-id=0-1&t=Qt5Q2iLofeGyID3q-1> • **Video del prototipo:** <https://youtu.be/ObE3qwekemc>
 
 **Repositorio:** https://github.com/Frankypanyu/Proyecto-IHC
 
 ## Qué hace
 
 - **Inicio (Hoy):** la fecha, las pastillas que faltan ("Recordatorios Activos") y las que ya se tomaron, con su hora.
-- **Marcar como tomada:** tocar (o deslizar) la flecha verde. Se puede deshacer.
+- **Marcar como tomada:** tocar el botón verde "Ya la tomé" (o deslizar la tarjeta). Se puede deshacer.
 - **Agregar Recordatorio:** nombre, dosis, hora y qué días (todos los días o, por ejemplo, lunes, miércoles y viernes).
-- **Alerta Crítica:** a la hora de la pastilla, con "Ya me la tomé" y "Recordarme en 10 minutos".
-- **Buscar** (lupa) y **Menú** (tres rayas): avisos y borrar recordatorios.
+- **Alerta Crítica:** a la hora de la pastilla, con "Ya me la tomé" y "Posponer 10 minutos".
+- **Buscar** (lupa) y **Menú** (tres rayas): avisos, historial de 7 días, editar y borrar recordatorios.
 - **Letra grande y lectura fácil** siempre activas, sin configurar nada.
 
 Cómo se ejecuta, cómo se publica y dónde está cada parte: [docs/07-tecnologia.md](docs/07-tecnologia.md).

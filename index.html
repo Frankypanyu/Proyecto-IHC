@@ -47,11 +47,11 @@
   </header>
 
   <main>
-    <!-- Pantalla 1 del Figma: Hoy (recordatorios activos y pastillas ya tomadas). Historias H1, H2, H3. -->
+    <!-- Pantalla 1 del Figma: Hoy (recordatorios activos y pastillas ya tomadas). Historias H1, H3, H8. -->
     <section data-pantalla="inicio">
       <h2 class="fecha" id="fecha-hoy">Hoy</h2>
       <p class="subtitulo">Recordatorios Activos</p>
-      <p class="ayuda">Cuando te tomes la pastilla, toca la flecha verde.</p>
+      <p class="ayuda">Cuando te tomes la pastilla, toca el botón verde "Ya la tomé".</p>
 
       <ul class="lista" id="lista-activos"></ul>
       <p class="vacio" id="sin-activos" hidden>No te falta ninguna pastilla hoy.</p>
@@ -63,9 +63,9 @@
       <p class="vacio" id="sin-tomadas">Todavía no has tomado pastillas hoy.</p>
     </section>
 
-    <!-- Pantalla 2: Agregar Recordatorio (H4). Pocos campos, uno por bloque, con ejemplo en cada uno. -->
+    <!-- Pantalla 2: Agregar Recordatorio (H2) y Editar (H7: el mismo formulario, ya lleno). Pocos campos, uno por bloque, con ejemplo en cada uno. -->
     <section data-pantalla="agregar">
-      <h2>Agregar Recordatorio</h2>
+      <h2 id="titulo-form">Agregar Recordatorio</h2>
       <p class="ayuda">Escribe el nombre de la pastilla, la hora y los días. Luego toca "Guardar recordatorio".</p>
       <form id="form-agregar" novalidate>
         <div class="campo">
@@ -107,12 +107,12 @@
         </fieldset>
         <div class="acciones">
           <a class="boton" href="#/inicio">Cancelar</a>
-          <button class="boton principal" type="submit">Guardar recordatorio</button>
+          <button class="boton principal" type="submit" id="boton-guardar">Guardar recordatorio</button>
         </div>
       </form>
     </section>
 
-    <!-- Pantalla 3: Buscar (la lupa del Figma). H5. -->
+    <!-- Pantalla 3: Buscar (la lupa del Figma). H12. -->
     <section data-pantalla="buscar">
       <h2>Buscar una pastilla</h2>
       <div class="campo">
@@ -126,7 +126,7 @@
       </div>
     </section>
 
-    <!-- Pantalla 4: Menú (las tres rayas del Figma): avisos y mis recordatorios (H7). -->
+    <!-- Pantalla 4: Menú (las tres rayas del Figma): avisos, historial (H9) y mis recordatorios (H7). -->
     <section data-pantalla="menu">
       <h2>Menú</h2>
 
@@ -137,12 +137,25 @@
       </div>
       <button class="boton ancho" type="button" id="boton-probar-alerta">Probar la alerta</button>
 
+      <h3>Historial</h3>
+      <a class="boton ancho" href="#/historial">Ver las pastillas de los últimos 7 días</a>
+
       <h3>Mis recordatorios</h3>
       <ul class="lista" id="lista-todos"></ul>
       <p class="vacio" id="sin-recordatorios" hidden>No tienes recordatorios.</p>
 
       <div class="acciones">
         <a class="boton principal" href="#/inicio">Listo</a>
+      </div>
+    </section>
+
+    <!-- Pantalla 5: Historial de 7 días (H9), para contarle al médico si cumplió el tratamiento. -->
+    <section data-pantalla="historial">
+      <h2>Historial de 7 días</h2>
+      <p class="ayuda">Aquí ves qué pastillas tomaste cada día y a qué hora.</p>
+      <div id="lista-historial"></div>
+      <div class="acciones">
+        <a class="boton" href="#/menu"><svg width="20" height="20" aria-hidden="true"><use href="#icono-volver"/></svg> Volver</a>
       </div>
     </section>
   </main>
@@ -153,14 +166,14 @@
     <button class="enlace" type="button" id="aviso-deshacer" hidden>Deshacer</button>
   </div>
 
-  <!-- Alerta crítica (segunda pantalla del Figma): aparece cuando llega la hora de una pastilla. H8. -->
+  <!-- Alerta crítica (segunda pantalla del Figma): aparece cuando llega la hora de una pastilla. H4 y H5. -->
   <div class="alerta-fondo" id="alerta" hidden>
     <div class="alerta" role="alertdialog" aria-modal="true" aria-labelledby="alerta-titulo">
       <p class="etiqueta"><svg aria-hidden="true"><use href="#icono-alerta"/></svg> Alerta Crítica</p>
       <h2 id="alerta-titulo">Recordatorio Activo - Debes tomar <span id="alerta-pastilla"></span></h2>
       <div class="acciones">
         <button class="boton principal" type="button" id="alerta-tomar">Ya me la tomé</button>
-        <button class="boton" type="button" id="alerta-luego">Recordarme en 10 minutos</button>
+        <button class="boton" type="button" id="alerta-luego">Posponer 10 minutos</button>
       </div>
     </div>
   </div>

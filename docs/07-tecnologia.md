@@ -25,7 +25,7 @@ Para publicar un cambio: hacer commit y push a `main`. En 1 o 2 minutos se actua
 
 | Parte | Dónde |
 |---|---|
-| Pantallas (inicio, agregar, buscar, menú) y la alerta | `index.html`: una `<section data-pantalla="...">` por pantalla; la alerta es un `<div id="alerta">` encima de todo |
+| Pantallas (inicio, agregar/editar, buscar, menú, historial) y la alerta | `index.html`: una `<section data-pantalla="...">` por pantalla; la alerta es un `<div id="alerta">` encima de todo |
 | Navegación entre pantallas (`#/inicio`, `#/agregar`...) | `js/app.js` (de la plantilla, sin cambios) |
 | Lógica de MediFácil: lista del día, marcar tomada, agregar, buscar, menú, alerta | `js/medifacil.js` |
 | Guardar y leer datos | `js/datos.js` (prefijo `medifacil:`) |
@@ -36,7 +36,8 @@ Para publicar un cambio: hacer commit y push a `main`. En 1 o 2 minutos se actua
 
 - `recordatorios`: lista de `{ id, para, nombre, dosis, hora, dias }`. `dias` son los días de la semana en que toca (0 = domingo, 1 = lunes ... 6 = sábado); `tocaHoy()` decide si sale hoy en Inicio y en la alerta.
 - `tomas`: por fecha (`"2026-12-20"`), qué recordatorio se tomó y a qué hora. Al cambiar el día, la lista vuelve a quedar pendiente sola.
-- `avisados` y `pospuestos`: para no repetir la alerta y para "Recordarme en 10 minutos".
+- `avisados` y `pospuestos`: para no repetir la alerta y para "Posponer 10 minutos".
+- `nombresTomas`: el nombre de cada pastilla tomada, para que el historial de 7 días la muestre aunque luego se edite o se borre el recordatorio.
 
 **Cómo funciona la alerta:** cada 20 segundos `revisarHoras()` busca una pastilla cuya hora ya llegó y que no se ha tomado. Muestra la Alerta Crítica dentro de la app, vibra (si el celular lo permite), suena un pitido y, si el usuario activó los avisos en el Menú y la app está en segundo plano, manda una notificación del sistema. Para probarla sin esperar: Menú → *Probar la alerta*.
 

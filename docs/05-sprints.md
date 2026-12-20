@@ -1,20 +1,21 @@
 # 05. Sprints
 
-Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revisa el equipo al cerrar el sprint ([prompts/04-cerrar-sprint.md](../prompts/04-cerrar-sprint.md)).
+Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revisa el equipo al cerrar el sprint ([prompts/04-cerrar-sprint.md](../prompts/04-cerrar-sprint.md)). Los ids son los de `docs/04-backlog.md`.
 
-## Sprint 1 (semana 12)
+## Sprint 1 (lun 7 al dom 13 de diciembre)
 
-- **Objetivo:** ver las pastillas del día, marcarlas y agregar nuevas, publicado.
-- **Historias:** H1, H2, H3, H4.
+- **Objetivo:** publicar en una URL pública el inicio donde la persona mayor agrega sus recordatorios, los ve por hora y marca las tomadas.
+- **Historias:** H1 (Andrés Valarezo), H2 (Micael Toro), H3 (Andrés Valarezo) y H13.
+- **Roles:** PO Micael Toro • SM Andrés Valarezo.
 
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
-| H1 | Pantalla Inicio con la fecha de hoy, "Recordatorios Activos" ordenados por hora y "Pastillas ya tomadas". Dos ejemplos del Figma la primera vez. | TODO: nombre | Ver historial: "H1-H8: MediFácil..." |
-| H2 | Flecha verde que se toca o se desliza; la pastilla pasa a "Tomada a las ...". Se guarda por día en `localStorage`. | TODO: nombre | Ídem |
-| H3 | Aviso "¡Muy bien! Tomaste ..." con "Deshacer" y enlace "No la tomé, deshacer". | TODO: nombre | Ídem |
-| H4 | Pantalla "Agregar Recordatorio" con errores que dicen cómo corregir. | TODO: nombre | Ídem |
+| H1 | Inicio con la fecha de hoy, "Recordatorios Activos" ordenados por hora (nombre, dosis y hora) y "Pastillas ya tomadas". La primera vez carga los dos ejemplos del Figma. | Micael Toro | `916596a` |
+| H2 | Pantalla "Agregar Recordatorio" (para qué es, nombre, dosis, hora). Se guarda en `localStorage` y sigue al volver a abrir. Errores que dicen cómo corregir. | Micael Toro | `916596a` |
+| H3 | La flecha verde de la tarjeta ahora dice "Ya la tomé" (texto visible, todo el alto de la tarjeta). Al tocarla, la pastilla pasa a "Pastillas ya tomadas" con la hora. También se puede deslizar, como en el Figma. | Micael Toro | `916596a`, último commit |
+| H13 | Aviso "¡Muy bien! Tomaste ..." con "Deshacer", y "No la tomé, deshacer" en cada pastilla tomada. | Micael Toro | `916596a` |
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
@@ -26,11 +27,12 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 | Diferencia | ¿La dejamos o la corregimos? | Dato o razón |
 |---|---|---|
-| Hora "16:00 PM" → "4:00 PM" | La dejamos | "16:00 PM" mezcla formatos (sin dato de usuarios) |
-| "Carvedil" / "Cardevil" → "Carvedilol" | La dejamos | Nombre real del medicamento |
-| Estado en texto ("Pendiente", "Ya es hora de tomarla") | La dejamos | No depender solo del color (DESIGN.md) |
-| La flecha también se toca, no solo se desliza | La dejamos | Deslizar cuesta con temblor en las manos (sin dato de usuarios: confirmarlo en la prueba) |
-| Pantalla "Agregar Recordatorio" no estaba dibujada | La dejamos | El Figma tiene el botón pero no la pantalla |
+| La flecha dice "Ya la tomé" y se puede tocar, no solo deslizar | La dejamos | Revisión heurística: la flecha no indica qué hace (H3). Persona: motricidad fina reducida |
+| "Carvedil" / "Cardevil" → "Carvedilol" | La dejamos | Revisión heurística: el nombre no coincidía entre la alerta y el inicio (H4) |
+| Hora "16:00 PM" → "4:00 PM" | La dejamos | Revisión heurística, consistencia (H8) |
+| Estado en texto ("Pendiente", "Ya es hora de tomarla") | La dejamos | No comunicar el estado solo con color (DESIGN.md) |
+| "Deshacer" | La dejamos | "Idea de prototipo": Safe Exploration sugiere un "Deshacer" fácil de encontrar (H13) |
+| La pantalla "Agregar Recordatorio" no estaba dibujada | La dejamos | El Figma tiene el botón pero no la pantalla |
 
 ### Fidelidad al cerrar el sprint
 
@@ -39,22 +41,26 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 ### Al cerrar: qué sigue y qué nos frena
 
-Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno conocido: una web no puede avisar con la app cerrada.
+Sigue el sprint 2: la alerta a la hora y posponer. Freno conocido: una página web no puede avisar con la app cerrada del todo.
 
-## Sprint 2 (semana 13)
+## Sprint 2 (lun 14 al dom 20 de diciembre)
 
-- **Objetivo:** que la app avise a la hora y se adapte a quien lee con dificultad.
-- **Historias:** H5, H6, H7, H8, H9.
+- **Objetivo:** que la alerta avise a la hora correcta con el nombre bien escrito y se pueda posponer.
+- **Historias:** H4, H5, más H11 y H12. Se adelantaron H6, H7, H8 (sprint 3) y H9 (sprint 4).
+- **Roles:** PO Andrés Valarezo • SM Micael Toro.
 
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
-| H5 | Pantalla "Buscar una pastilla" (lupa) con su hora y si ya se tomó hoy. | TODO: nombre | Ver historial |
-| H6 | Letra grande y lectura fácil siempre activas (texto de 22 px, botones de 60 px, ayudas en cada pantalla y la palabra "Tomada" en la flecha). Primero fueron interruptores en el Menú; el equipo decidió dejarlas fijas y sin botón. | TODO: nombre | Ídem |
-| H7 | Menú → "Mis recordatorios" con "Borrar" y confirmación. | TODO: nombre | Ídem |
-| H8 | "Alerta Crítica" dentro de la app cada vez que llega la hora, con pitido, vibración, "Ya me la tomé" y "Recordarme en 10 minutos". Notificación del navegador si se activan los avisos. Botón "Probar la alerta" en el Menú. | TODO: nombre | Ídem |
-| H9 | En "Agregar Recordatorio": "¿Qué días?" con "Todos los días" o "Solo algunos días" (Lunes a Domingo). Inicio y la alerta solo muestran las pastillas que tocan hoy; Menú y Buscar dicen qué días toca. Antes todos los recordatorios eran diarios; el equipo lo pidió porque hay pastillas de lunes, miércoles y viernes. | TODO: nombre | Ídem |
+| H4 | "Alerta Crítica · Recordatorio Activo - Debes tomar Carvedilol 25 mg" a la hora exacta, con el mismo nombre y dosis que se registró. Pitido y vibración. Si se activan los avisos en el Menú y la app está en segundo plano, sale como notificación del celular. Botón "Probar la alerta" en el Menú. | Micael Toro | `916596a` |
+| H5 | Botón "Posponer 10 minutos" en la alerta: vuelve a sonar 10 minutos después y la pastilla sigue en "Recordatorios Activos". | Micael Toro | Último commit |
+| H11 | "¿Qué días?" en el formulario: "Todos los días" o "Solo algunos días" (lunes a domingo). Inicio y la alerta solo muestran las pastillas que tocan hoy. | Micael Toro | `c22bc1d` |
+| H12 | Lupa → "Buscar una pastilla", con sus días, su hora y si ya se tomó hoy. | Micael Toro | `916596a` |
+| H6 (adelantada) | Texto principal de 24 px (18 pt), botones de 60 px y frases de ayuda en cada pantalla, siempre activas y sin interruptores (decisión de Micael Toro al revisar). "Agregar Recordatorio" con texto oscuro sobre gris: contraste mayor a 4.5:1. | Micael Toro | `01a10f6`, último commit |
+| H7 (adelantada) | Menú → "Mis recordatorios" con "Editar" (abre el formulario lleno) y "Borrar" (pide confirmar). | Micael Toro | Último commit |
+| H8 (adelantada) | Todas las horas en un solo formato: "4:00 PM". | Micael Toro | `916596a` |
+| H9 (adelantada) | Menú → "Historial de 7 días": cada día con las pastillas tomadas y su hora. | Micael Toro | Último commit |
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
@@ -66,10 +72,10 @@ Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno
 
 | Diferencia | ¿La dejamos o la corregimos? | Dato o razón |
 |---|---|---|
-| La alerta sale dentro de la app, no en la pantalla de bloqueo | La dejamos | Una web no puede escribir en la pantalla de bloqueo; la notificación del navegador es lo más cercano |
-| Botones "Ya me la tomé" y "Recordarme en 10 minutos" en la alerta | La dejamos | El Figma solo muestra el aviso; sin estos botones no hay cómo responder (sin dato de usuarios) |
-| Letra grande y lectura fácil fijas, sin interruptores | La dejamos | Decisión del equipo: un ajuste más es una cosa más que aprender para una persona mayor (sin dato de usuarios) |
-| Menú y búsqueda no estaban dibujados | La dejamos | El Figma tiene los íconos, no las pantallas |
+| La alerta sale dentro de la app y como notificación del navegador, no en la pantalla de bloqueo | La dejamos | Una página web no puede escribir en la pantalla de bloqueo como una app nativa |
+| Botones "Ya me la tomé" y "Posponer 10 minutos" en la alerta | La dejamos | H5 del backlog |
+| Letra grande y lectura fácil fijas, sin interruptores | La dejamos | H6 y persona (presbicia). Decisión de Micael Toro: un ajuste más es una cosa más que aprender |
+| Menú, búsqueda e historial no estaban dibujados | La dejamos | El Figma tiene los íconos, no las pantallas; H7, H9 y H12 |
 
 ### Fidelidad al cerrar el sprint
 
@@ -78,4 +84,4 @@ Sigue el sprint 2 (alerta, buscar, letra grande y lectura fácil, borrar). Freno
 
 ### Al cerrar: qué sigue y qué nos frena
 
-Probar con personas mayores (sprint 3). Freno: sin servidor no hay avisos con la app cerrada.
+Sprint 3 (4 al 10 de enero): como H6, H7 y H8 ya están hechas, usarlo para probar con adultos mayores (la prueba del sprint 4) y corregir lo que salga. Freno: sin servidor no hay avisos con la app cerrada; H10 (aviso a la hija) sigue fuera por la misma razón.
