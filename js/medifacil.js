@@ -123,12 +123,17 @@
     hora.appendChild(icono('reloj'));
     hora.appendChild(document.createTextNode(horaBonita(r.hora)));
     cuerpo.appendChild(crear('span', 'nombre', nombreCompleto(r)));
+    // Si no es de todos los días, los días se ven en la tarjeta: así no hay que ir al menú a revisarlos
+    // (prueba con usuarios: Liliana e Ines buscaron el resumen de días en el menú).
+    if (r.dias && r.dias.length < 7) cuerpo.appendChild(crear('span', 'dias-tarjeta', conMayuscula(textoDias(r))));
     // El estado va en texto y no solo con color (Do's and Don'ts de DESIGN.md).
     cuerpo.appendChild(crear('span', 'estado', atrasada ? 'Ya es hora de tomarla' : 'Pendiente'));
 
     li.appendChild(flecha);
     li.appendChild(cuerpo);
     li.appendChild(hora);
+    // Resaltamos la pastilla recién guardada, para que se vea dónde quedó.
+    if (r.id === recienGuardado) li.classList.add('recien');
     activarDeslizar(li, cuerpo, r);
     return li;
   }
@@ -148,6 +153,9 @@
       inicioX = null;
       cuerpo.style.transform = '';
       if (dx > li.offsetWidth * 0.4) marcarTomada(r);
+      // Un toque sin deslizar no marca nada, pero explica qué hacer
+      // (prueba con usuarios: Ana tocó la tarjeta en vez del botón verde).
+      else if (Math.abs(dx) < 10) mostrarAviso('Para marcarla, toca el botón verde "Ya la tomé".');
     }
     cuerpo.addEventListener('pointerup', soltar);
     cuerpo.addEventListener('pointercancel', function () { inicioX = null; cuerpo.style.transform = ''; });
@@ -216,6 +224,18 @@
     temporizadorAviso = setTimeout(function () { aviso.hidden = true; }, 8000);
   }
 
+  // ---------- Confirmación al guardar (se queda en Inicio hasta salir de la pantalla) ----------
+  // Prueba con usuarios: Ana no vio confirmación al volver y Liliana e Ines fueron al menú a revisar lo guardado.
+  let recienGuardado = null;
+  function mostrarConfirmacion(texto) {
+    document.getElementById('confirmacion-texto').textContent = texto;
+    document.getElementById('confirmacion').hidden = false;
+  }
+  function ocultarConfirmacion() {
+    document.getElementById('confirmacion').hidden = true;
+    recienGuardado = null;
+  }
+
   // ---------- Agregar recordatorio ----------
   function marcarError(idCampo, idError, hayError) {
     document.getElementById(idCampo).setAttribute('aria-invalid', hayError ? 'true' : 'false');
@@ -227,13 +247,13 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       const nombre = form.nombre.value.trim();
-      const hora = form.hora.value;
+      const hora = horaDelFormulario(form);
       const dias = diasElegidos(form);
       marcarError('campo-nombre', 'error-nombre', !nombre);
       marcarError('campo-hora', 'error-hora', !hora);
       document.getElementById('error-dias').classList.toggle('visible', dias.length === 0);
       if (!nombre) { form.nombre.focus(); return; }
-      if (!hora) { form.hora.focus(); return; }
+      if (!hora) { (form.horaNumero.value ? form.querySelector('input[name="periodo"]') : form.horaNumero).focus(); return; }
       if (dias.length === 0) { form.querySelector('input[name="dia"]').focus(); return; }
 
       const lista = recordatorios();
@@ -250,11 +270,12 @@
       editandoId = null;
       // Si la hora ya pasó hoy, no lanzamos la alerta de golpe: se avisa desde el próximo día que toque.
       if (hora <= horaActual()) marcarAvisado(nuevo.id);
-      form.reset();
-      document.getElementById('dias-semana').hidden = true;
-      pintarInicio();
+      formularioNuevo();
+      recienGuardado = nuevo.id;
       irA('inicio');
-      mostrarAviso((eraEdicion ? 'Guardaste los cambios. ' : 'Listo. ') + 'Te avisaremos ' + textoDias(nuevo) + ' a las ' + horaBonita(hora) + '.');
+      pintarInicio();
+      mostrarConfirmacion((eraEdicion ? 'Guardaste los cambios: ' : 'Guardado: ') + nombreCorto(nuevo) + '. Te avisaremos ' +
+        textoDias(nuevo) + ' a las ' + horaBonita(hora) + '.' + (tocaHoy(nuevo) ? '' : ' Hoy no te toca, por eso no sale en la lista.'));
     });
   }
 
@@ -265,6 +286,8 @@
     document.getElementById('dias-semana').hidden = true;
     document.getElementById('titulo-form').textContent = 'Agregar Recordatorio';
     document.getElementById('boton-guardar').textContent = 'Guardar recordatorio';
+    pintarResumen();
+    formularioAlAbrir = estadoFormulario();
   }
 
   // Llena el formulario con un recordatorio guardado, para corregirlo (H7).
@@ -274,7 +297,7 @@
     form.para.value = r.para || '';
     form.nombre.value = r.nombre;
     form.dosis.value = r.dosis || '';
-    form.hora.value = r.hora;
+    ponerHora(form, r.hora);
     const todos = !r.dias || r.dias.length === 7;
     form.querySelector('input[name="frecuencia"][value="' + (todos ? 'todos' : 'algunos') + '"]').checked = true;
     form.querySelectorAll('input[name="dia"]').forEach(function (c) {
@@ -283,6 +306,56 @@
     document.getElementById('dias-semana').hidden = todos;
     document.getElementById('titulo-form').textContent = 'Editar Recordatorio';
     document.getElementById('boton-guardar').textContent = 'Guardar cambios';
+    pintarResumen();
+    formularioAlAbrir = estadoFormulario();
+  }
+
+  // ---------- Hora en tres partes: hora (1 a 12), minutos y AM/PM ----------
+  // Devuelve "HH:MM" en 24 horas (como se guarda), o '' si falta la hora o el AM/PM.
+  function horaDelFormulario(form) {
+    const periodo = form.querySelector('input[name="periodo"]:checked');
+    if (!form.horaNumero.value || !periodo) return '';
+    let h = Number(form.horaNumero.value) % 12; // 12 AM = 0 h; 12 PM = 12 h
+    if (periodo.value === 'PM') h += 12;
+    return dosDigitos(h) + ':' + form.minutos.value;
+  }
+  // Pone "16:00" en el formulario como 4, 00 y PM.
+  function ponerHora(form, hhmm) {
+    const partes = hhmm.split(':');
+    const h = Number(partes[0]);
+    form.horaNumero.value = String(h % 12 === 0 ? 12 : h % 12);
+    // Si el minuto guardado no está en la lista (por ejemplo 07), lo agregamos para no perderlo.
+    if (!form.minutos.querySelector('option[value="' + partes[1] + '"]') &&
+        !Array.from(form.minutos.options).some(function (o) { return o.text === partes[1]; })) {
+      form.minutos.add(new Option(partes[1]));
+    }
+    form.minutos.value = partes[1];
+    form.querySelector('input[name="periodo"][value="' + (h < 12 ? 'AM' : 'PM') + '"]').checked = true;
+  }
+
+  // ---------- Resumen antes de guardar y aviso al salir sin guardar ----------
+  // Prueba con usuarios: Ana marcó los días pero no guardó; Julio dejó fuera el miércoles;
+  // Liliana cerró el formulario por error.
+  let formularioAlAbrir = '';
+  function estadoFormulario() {
+    const form = document.getElementById('form-agregar');
+    return JSON.stringify([form.para.value, form.nombre.value, form.dosis.value, horaDelFormulario(form),
+      form.horaNumero.value, form.frecuencia.value, diasElegidos(form)]);
+  }
+  function pintarResumen() {
+    const form = document.getElementById('form-agregar');
+    const resumen = document.getElementById('resumen-form');
+    const nombre = form.nombre.value.trim();
+    const hora = horaDelFormulario(form);
+    const dias = diasElegidos(form);
+    if (!nombre && !hora) { resumen.hidden = true; return; }
+    const partes = [];
+    if (nombre) partes.push(nombreCorto({ nombre: nombre, dosis: form.dosis.value.trim() }));
+    if (dias.length) partes.push(textoDias({ dias: dias }));
+    if (hora) partes.push('a las ' + horaBonita(hora));
+    resumen.textContent = 'Vas a guardar: ' + partes.join(', ') + '. Todavía no está guardado: toca "' +
+      document.getElementById('boton-guardar').textContent + '".';
+    resumen.hidden = false;
   }
 
   // Devuelve los días elegidos: los 7 si es "Todos los días", o los que estén marcados.
@@ -490,6 +563,7 @@
   // ---------- Arranque ----------
   document.addEventListener('DOMContentLoaded', function () {
     cargarEjemplosSiEsLaPrimeraVez();
+    formularioNuevo();
     prepararFormulario();
     prepararAlerta();
     pintarInicio();
@@ -503,6 +577,23 @@
         document.getElementById('error-dias').classList.remove('visible');
       }
     });
+    document.getElementById('form-agregar').addEventListener('input', pintarResumen);
+    document.getElementById('form-agregar').addEventListener('change', pintarResumen);
+    // Atajo: marca solo lunes, miércoles y viernes.
+    document.getElementById('atajo-lmv').addEventListener('click', function () {
+      document.querySelectorAll('#dias-semana input[name="dia"]').forEach(function (c) {
+        c.checked = ['1', '3', '5'].indexOf(c.value) !== -1;
+      });
+      document.getElementById('error-dias').classList.remove('visible');
+      pintarResumen();
+    });
+    // Si sale del formulario con datos sin guardar, preguntamos antes (prevención de errores, Nielsen 5).
+    document.addEventListener('click', function (e) {
+      const enlace = e.target.closest('a[href^="#/"]');
+      if (!enlace || location.hash !== '#/agregar') return;
+      if (estadoFormulario() === formularioAlAbrir) return;
+      if (!confirm('Todavía no guardas este recordatorio. ¿Salir sin guardar?')) e.preventDefault();
+    }, true);
     document.getElementById('boton-avisos').addEventListener('click', function () {
       Notification.requestPermission().then(pintarEstadoAvisos);
     });
@@ -517,6 +608,7 @@
       if (location.hash === '#/buscar') { document.getElementById('campo-buscar').value = ''; pintarBusqueda(); }
       if (location.hash === '#/menu') pintarMenu();
       if (location.hash === '#/inicio' || location.hash === '') pintarInicio();
+      else ocultarConfirmacion();
       if (location.hash === '#/historial') pintarHistorial();
       // Si no venimos de "Editar", el formulario empieza vacío; al salir del formulario se olvida la edición.
       if (location.hash === '#/agregar' && !editandoId) formularioNuevo();

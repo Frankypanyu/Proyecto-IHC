@@ -37,12 +37,15 @@
   </svg>
 
   <header class="barra">
-    <a class="icono-boton" href="#/menu" aria-label="Menú">
+    <!-- "Menú" y "Buscar" con texto bajo el ícono: en la prueba 3 de 5 no encontraron el menú ☰ (docs/02-investigacion.md). -->
+    <a class="icono-boton con-texto" href="#/menu">
       <svg aria-hidden="true"><use href="#icono-menu"/></svg>
+      <span>Menú</span>
     </a>
     <a class="logo" href="#/inicio" aria-label="MediFácil, ir al inicio"><span aria-hidden="true">M</span></a>
-    <a class="icono-boton" href="#/buscar" aria-label="Buscar una pastilla">
+    <a class="icono-boton con-texto" href="#/buscar" aria-label="Buscar una pastilla">
       <svg aria-hidden="true"><use href="#icono-buscar"/></svg>
+      <span aria-hidden="true">Buscar</span>
     </a>
   </header>
 
@@ -51,7 +54,12 @@
     <section data-pantalla="inicio">
       <h2 class="fecha" id="fecha-hoy">Hoy</h2>
       <p class="subtitulo">Recordatorios Activos</p>
-      <p class="ayuda">Cuando te tomes la pastilla, toca el botón verde "Ya la tomé".</p>
+      <!-- Confirmación que se queda a la vista después de guardar (prueba: Ana no vio confirmación al volver). -->
+      <div class="confirmacion" id="confirmacion" role="status" hidden>
+        <svg aria-hidden="true"><use href="#icono-visto"/></svg>
+        <span id="confirmacion-texto"></span>
+      </div>
+      <p class="ayuda">Cuando te tomes la pastilla, toca el botón verde "Ya la tomé". La pastilla baja a "Pastillas ya tomadas"; no se borra.</p>
 
       <ul class="lista" id="lista-activos"></ul>
       <p class="vacio" id="sin-activos" hidden>No te falta ninguna pastilla hoy.</p>
@@ -59,6 +67,7 @@
       <a class="boton agregar" href="#/agregar"><span class="mas" aria-hidden="true">+</span> Agregar Recordatorio</a>
 
       <h3>Pastillas ya tomadas</h3>
+      <p class="ayuda">Si marcaste una por error, toca "No la tomé, deshacer" y vuelve arriba.</p>
       <ul class="lista" id="lista-tomadas"></ul>
       <p class="vacio" id="sin-tomadas">Todavía no has tomado pastillas hoy.</p>
     </section>
@@ -81,11 +90,34 @@
           <label for="campo-dosis">Dosis <span class="pista">Opcional. Ejemplo: 25 mg</span></label>
           <input id="campo-dosis" name="dosis" type="text" autocomplete="off" maxlength="20">
         </div>
-        <div class="campo">
-          <label for="campo-hora">Hora <span class="pista">Ejemplo: 9:00 AM</span></label>
-          <input id="campo-hora" name="hora" type="time" aria-describedby="error-hora">
-          <p class="error" id="error-hora" role="alert">Elige la hora. Toca el campo y escoge horas y minutos.</p>
-        </div>
+        <!-- Hora en tres partes grandes: la hora, los minutos y si es de mañana o de tarde.
+             En la prueba 3 de 5 se trabaron con el selector de hora y el AM/PM (docs/02-investigacion.md). -->
+        <fieldset class="campo" aria-describedby="error-hora">
+          <legend>Hora <span class="pista">Ejemplo: 9:00 AM</span></legend>
+          <div class="hora-partes">
+            <label class="parte">Hora
+              <select id="campo-hora" name="horaNumero">
+                <option value="">--</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option>9</option><option>10</option><option>11</option><option>12</option>
+              </select>
+            </label>
+            <span class="dos-puntos" aria-hidden="true">:</span>
+            <label class="parte">Minutos
+              <select id="campo-minutos" name="minutos">
+                <option>00</option><option>05</option><option>10</option><option>15</option>
+                <option>20</option><option>25</option><option>30</option><option>35</option>
+                <option>40</option><option>45</option><option>50</option><option>55</option>
+              </select>
+            </label>
+          </div>
+          <div class="opciones-dias">
+            <label class="eleccion"><input type="radio" name="periodo" value="AM"> AM (mañana)</label>
+            <label class="eleccion"><input type="radio" name="periodo" value="PM"> PM (tarde o noche)</label>
+          </div>
+          <p class="error" id="error-hora" role="alert">Elige la hora y toca AM (mañana) o PM (tarde o noche).</p>
+        </fieldset>
         <!-- Qué días toca la pastilla: todos los días o solo algunos (por ejemplo, lunes, miércoles y viernes). -->
         <fieldset class="campo" aria-describedby="error-dias">
           <legend>¿Qué días?</legend>
@@ -95,6 +127,8 @@
           </div>
           <div class="dias" id="dias-semana" hidden>
             <span class="pista">Toca los días que te toca la pastilla.</span>
+            <!-- Atajo pedido en la prueba (Ines): lunes, miércoles y viernes de un toque. -->
+            <button class="boton atajo" type="button" id="atajo-lmv">Lunes, miércoles y viernes</button>
             <label class="eleccion"><input type="checkbox" name="dia" value="1"> Lunes</label>
             <label class="eleccion"><input type="checkbox" name="dia" value="2"> Martes</label>
             <label class="eleccion"><input type="checkbox" name="dia" value="3"> Miércoles</label>
@@ -105,6 +139,8 @@
           </div>
           <p class="error" id="error-dias" role="alert">Elige al menos un día. Toca el nombre del día.</p>
         </fieldset>
+        <!-- Resumen de lo que se va a guardar, antes de guardar (prueba: Ana y Julio no estaban seguros de los días). -->
+        <p class="resumen" id="resumen-form" aria-live="polite"></p>
         <div class="acciones">
           <a class="boton" href="#/inicio">Cancelar</a>
           <button class="boton principal" type="submit" id="boton-guardar">Guardar recordatorio</button>

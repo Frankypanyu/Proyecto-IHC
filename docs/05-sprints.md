@@ -85,3 +85,17 @@ Sigue el sprint 2: la alerta a la hora y posponer. Freno conocido: una página w
 ### Al cerrar: qué sigue y qué nos frena
 
 Sprint 3 (4 al 10 de enero): como H6, H7 y H8 ya están hechas, usarlo para probar con adultos mayores (la prueba del sprint 4) y corregir lo que salga. Freno: sin servidor no hay avisos con la app cerrada; H10 (aviso a la hija) sigue fuera por la misma razón.
+
+## Ajustes después de la prueba con 5 usuarios (sprint 4: "corregir lo que salga")
+
+Cada cambio responde a un hallazgo de la prueba (`docs/02-investigacion.md`, línea base y entrevistas). Todavía no se volvió a probar con usuarios.
+
+| Hallazgo (x de n) | Qué cambiamos | Historia |
+|---|---|---|
+| Elegir los días es lo más difícil: 4 de 5 no hicieron T3 sin ayuda; Ines pidió un atajo | Botón "Lunes, miércoles y viernes" que marca esos tres días de un toque | H11 |
+| La hora y el AM/PM: 3 de 5 (Milton, Julio, Ines) | La hora va en tres partes grandes: hora (1 a 12), minutos y dos botones "AM (mañana)" y "PM (tarde o noche)". Error: "Elige la hora y toca AM (mañana) o PM (tarde o noche)." | H2 |
+| No se ve que algo se guardó: Ana marcó los días pero no guardó; Julio dejó fuera el miércoles | Resumen antes de guardar: "Vas a guardar: Vitamina D, lunes, miércoles y viernes, a las 9:00 AM. Todavía no está guardado: toca "Guardar recordatorio"." | H2, H11 |
+| Liliana cerró el formulario por error | Si sale del formulario con datos sin guardar, pregunta "Todavía no guardas este recordatorio. ¿Salir sin guardar?" | H2, H7 |
+| Ana no vio confirmación al volver; 3 de 5 fueron al menú ☰ a revisar lo guardado | Al guardar, Inicio muestra arriba una confirmación que se queda ("Guardado: Vitamina D. Te avisaremos lunes, miércoles y viernes a las 9:00 AM."), y la tarjeta nueva se marca con un borde. Si hoy no le toca, lo dice. Las tarjetas muestran sus días si no son de todos los días | H2, H11 |
+| El menú ☰ cuesta encontrarlo: 3 de 5 (Milton, Liliana, Ines); Ana preguntó si debía usar la lupa | Texto "Menú" y "Buscar" debajo de cada ícono de la barra | H7, H12 |
+| Miedo a equivocarse con "Ya la tomé" y "deshacer": 3 de 5 (Ana, Milton, Julio) | Ayuda en Inicio: "La pastilla baja a "Pastillas ya tomadas"; no se borra." y "Si marcaste una por error, toca "No la tomé, deshacer" y vuelve arriba." Si se toca la tarjeta en vez del botón verde, aparece: "Para marcarla, toca el botón verde "Ya la tomé"." | H3, H13 |

@@ -28,10 +28,10 @@
 
 El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no sus pantallas. Las construimos con lo mínimo y los textos más cortos posibles:
 
-- **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora", "¿Qué días?" ("Todos los días" o "Solo algunos días", con Lunes a Domingo); botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla.", "Elige la hora. Toca el campo y escoge horas y minutos." y "Elige al menos un día. Toca el nombre del día." Confirmación: "Listo. Te avisaremos lunes, miércoles y viernes a las 8:00 PM." (o "todos los días").
+- **Agregar Recordatorio:** "¿Para qué es?" (opcional), "Nombre de la pastilla", "Dosis" (opcional), "Hora" (hora, minutos y "AM (mañana)" o "PM (tarde o noche)"), "¿Qué días?" ("Todos los días" o "Solo algunos días", con el atajo "Lunes, miércoles y viernes" y Lunes a Domingo); resumen "Vas a guardar: ... Todavía no está guardado: toca "Guardar recordatorio"."; botones "Cancelar" y "Guardar recordatorio". Errores: "Escribe el nombre de la pastilla.", "Elige la hora y toca AM (mañana) o PM (tarde o noche)." y "Elige al menos un día. Toca el nombre del día." Al salir sin guardar: "Todavía no guardas este recordatorio. ¿Salir sin guardar?". Confirmación en Inicio: "Guardado: Vitamina D. Te avisaremos lunes, miércoles y viernes a las 9:00 AM." (o "todos los días").
 - **Buscar una pastilla:** campo "Escribe el nombre"; sin resultados: "No encontramos esa pastilla. Revisa cómo está escrita."
 - **Menú:** "Avisos" (Activar, Probar la alerta), "Historial" ("Ver las pastillas de los últimos 7 días"), "Mis recordatorios" ("Editar", "Borrar"), botón "Listo".
-- **Editar Recordatorio:** el mismo formulario, ya lleno, con el botón "Guardar cambios". Confirmación: "Guardaste los cambios. Te avisaremos ...".
+- **Editar Recordatorio:** el mismo formulario, ya lleno, con el botón "Guardar cambios". Confirmación: "Guardaste los cambios: ... Te avisaremos ...".
 - **Historial de 7 días:** cada día ("Hoy", "Ayer", "Viernes 18 de diciembre"...) con "Tomada a las ..." o "No marcaste pastillas este día."
 - **En la alerta:** botones "Ya me la tomé" y "Posponer 10 minutos" (H5). Al posponer: "Pospuesta. Te volvemos a avisar en 10 minutos."
 - **Al marcar una pastilla:** "¡Muy bien! Tomaste Carvedilol 25 mg." con "Deshacer".
@@ -47,3 +47,5 @@ El Figma muestra el botón "Agregar Recordatorio", la lupa y el menú, pero no s
 | La alerta sale dentro de la app y, si se activan los avisos, como notificación del navegador | Una web no puede escribir en la pantalla de bloqueo como una app nativa (`docs/07-tecnologia.md`) | Alerta |
 | Letra grande (24 px = 18 pt el texto) y frases de ayuda en cada pantalla, siempre activas, sin botón para cambiarlas | Accesibilidad cognitiva (W3C COGA) para personas mayores; un ajuste más en el menú es una cosa más que aprender | Todas |
 | "Deshacer" después de marcar una pastilla | Si se marca por error, se puede corregir (Nielsen: control y libertad del usuario) | Inicio |
+| Texto "Menú" y "Buscar" bajo los íconos de la barra | Prueba con usuarios: 3 de 5 no encontraron el menú ☰ | Todas |
+| Hora en tres partes con "AM (mañana)" y "PM (tarde o noche)", atajo de días y resumen antes de guardar | Prueba con usuarios: 3 de 5 se trabaron con la hora y 4 de 5 no hicieron T3 sin ayuda (`docs/05-sprints.md`) | Agregar Recordatorio |

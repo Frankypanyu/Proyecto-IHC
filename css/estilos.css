@@ -351,3 +351,59 @@ h2[tabindex="-1"]:focus { outline: none; }
     transform: translateZ(0); /* así la alerta (position: fixed) queda dentro del marco */
   }
 }
+
+/* ---------- Ajustes después de la prueba con 5 usuarios (docs/02-investigacion.md) ---------- */
+
+/* "Menú" y "Buscar" con texto bajo el ícono: 3 de 5 no encontraron el menú ☰. */
+.icono-boton.con-texto { flex-direction: column; gap: 2px; font-size: var(--font-size-label); line-height: 1; font-weight: var(--font-weight-bold); }
+.icono-boton.con-texto svg { width: 26px; height: 26px; }
+
+/* Confirmación que se queda en Inicio después de guardar (Ana no vio confirmación). */
+.confirmacion {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: var(--space-md);
+  border: 2px solid var(--color-success);
+  border-radius: var(--rounded-md);
+  background: var(--color-surface-alt);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-bold);
+}
+.confirmacion svg { flex: none; width: 28px; height: 28px; color: var(--color-success); }
+
+/* Días en la tarjeta, si no es de todos los días; y la tarjeta recién guardada, con borde. */
+.recordatorio .dias-tarjeta { font-size: var(--font-size-label); color: var(--color-on-surface-muted); }
+.recordatorio.recien { outline: 4px solid var(--color-primary); outline-offset: 2px; }
+
+/* Hora en tres partes grandes. */
+.hora-partes { display: flex; align-items: flex-end; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.hora-partes .parte { flex: 1; display: flex; flex-direction: column; gap: var(--space-xs); font-weight: 400; font-size: var(--font-size-label); margin: 0; }
+.hora-partes .dos-puntos { font-size: var(--font-size-title); font-weight: var(--font-weight-bold); padding-bottom: var(--space-sm); }
+.campo select {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-line);
+  border-radius: var(--rounded-md);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+.campo select[aria-invalid="true"] { border-color: var(--color-error); }
+.campo legend .pista { margin-top: var(--space-xs); }
+
+/* Atajo "Lunes, miércoles y viernes" de ancho completo dentro de la lista de días. */
+.dias .atajo { grid-column: 1 / -1; }
+
+/* Resumen de lo que se va a guardar, antes de guardar. */
+.resumen {
+  margin: 0;
+  padding: var(--space-md);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--rounded-sm);
+  background: var(--color-surface-alt);
+  font-size: var(--font-size-label);
+}
